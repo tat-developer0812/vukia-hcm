@@ -5,6 +5,7 @@ import type { Car } from "@/lib/data";
 import Toast from "./Toast";
 import { trackEvent } from "@/lib/analytics";
 import { getVisitorId } from "@/lib/visitor";
+import { getAttribution } from "@/lib/attribution";
 
 interface QuoteFormProps {
   cars: Car[];
@@ -45,7 +46,7 @@ export default function QuoteForm({
       await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, page, visitorId: getVisitorId(), hp }),
+        body: JSON.stringify({ ...form, page, visitorId: getVisitorId(), source: getAttribution(), hp }),
       });
     } catch {
       // Silent fail — toast still shows so UX is not broken

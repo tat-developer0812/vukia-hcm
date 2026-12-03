@@ -22,6 +22,12 @@ CREATE INDEX IF NOT EXISTS leads_visitor_id_idx ON leads (visitor_id) WHERE visi
 ALTER TABLE leads ADD COLUMN IF NOT EXISTS ip VARCHAR(45);
 CREATE INDEX IF NOT EXISTS leads_ip_created_at_idx ON leads (ip, created_at) WHERE ip IS NOT NULL;
 
+-- Nguồn khách (attribution): first/last touch gồm utm_*, gclid, referrer, trang vào đầu tiên
+ALTER TABLE leads ADD COLUMN IF NOT EXISTS source JSONB;
+-- gclid tách cột riêng để sau này upload offline conversion lên Google Ads
+ALTER TABLE leads ADD COLUMN IF NOT EXISTS gclid VARCHAR(255);
+CREATE INDEX IF NOT EXISTS leads_gclid_idx ON leads (gclid) WHERE gclid IS NOT NULL;
+
 -- Nhật ký hành vi: mỗi click/pageview là 1 dòng, gắn theo visitor_id (ẩn danh trên trình duyệt)
 CREATE TABLE IF NOT EXISTS events (
   id         BIGSERIAL    PRIMARY KEY,

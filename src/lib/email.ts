@@ -1,4 +1,15 @@
 import { Resend } from "resend";
+import { channelOf, type Attribution } from "./attribution";
+
+// Thoát ký tự HTML: dữ liệu khách nhập không được chèn thẳng vào email
+function esc(v: unknown): string {
+  return String(v ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -9,6 +20,7 @@ export interface LeadEmailData {
   car?: string;
   note?: string;
   page?: string;
+  source?: Attribution | null;
 }
 
 export async function sendLeadNotification(lead: LeadEmailData): Promise<void> {
@@ -25,13 +37,21 @@ export async function sendLeadNotification(lead: LeadEmailData): Promise<void> {
     test_drive: "Đăng ký lái thử",
     financing: "Trả góp",
     car_detail: "Chi tiết xe",
+    maintenance: "Bảo dưỡng",
+    article_sportage: "Landing Sportage",
+    article_carnival: "Landing Carnival",
   };
+  const pageText = pageLabel[lead.page ?? ""] ?? lead.page ?? "—";
+  const touch = lead.source?.last ?? lead.source?.first;
+  const channel = lead.source ? channelOf(touch) : "Không rõ";
+  const campaign = [touch?.utm_campaign, touch?.utm_term].filter(Boolean).join(" · ");
+  const telHref = lead.phone.replace(/[^0-9+]/g, "");
 
   const from = process.env.RESEND_FROM ?? "KIA HCM <onboarding@resend.dev>";
   await resend.emails.send({
     from,
     to,
-    subject: `[Lead mới] ${lead.name} – ${carLabel}`,
+    subject: `[Lead mới] ${lead.name.replace(/[\r\n]/g, " ")} – ${carLabel} – ${channel}`,
     html: `
       <div style="font-family:sans-serif;max-width:600px;margin:0 auto">
         <div style="background:#BB162B;padding:20px;text-align:center">
@@ -39,17 +59,18 @@ export async function sendLeadNotification(lead: LeadEmailData): Promise<void> {
         </div>
         <div style="padding:24px;border:1px solid #eee">
           <table style="width:100%;border-collapse:collapse">
-            <tr><td style="padding:8px 0;color:#666;width:120px">Họ tên</td><td style="padding:8px 0;font-weight:bold">${lead.name}</td></tr>
-            <tr><td style="padding:8px 0;color:#666">Điện thoại</td><td style="padding:8px 0;font-weight:bold"><a href="tel:${lead.phone}">${lead.phone}</a></td></tr>
-            ${lead.email ? `<tr><td style="padding:8px 0;color:#666">Email</td><td style="padding:8px 0">${lead.email}</td></tr>` : ""}
-            <tr><td style="padding:8px 0;color:#666">Quan tâm</td><td style="padding:8px 0">${carLabel}</td></tr>
-            ${lead.note ? `<tr><td style="padding:8px 0;color:#666">Ghi chú</td><td style="padding:8px 0">${lead.note}</td></tr>` : ""}
-            <tr><td style="padding:8px 0;color:#666">Nguồn</td><td style="padding:8px 0">${pageLabel[lead.page ?? ""] ?? lead.page ?? "—"}</td></tr>
+            <tr><td style="padding:8px 0;color:#666;width:120px">Họ tên</td><td style="padding:8px 0;font-weight:bold">${esc(lead.name)}</td></tr>
+            <tr><td style="padding:8px 0;color:#666">Điện thoại</td><td style="padding:8px 0;font-weight:bold"><a href="tel:${telHref}">${esc(lead.phone)}</a></td></tr>
+            ${lead.email ? `<tr><td style="padding:8px 0;color:#666">Email</td><td style="padding:8px 0">${esc(lead.email)}</td></tr>` : ""}
+            <tr><td style="padding:8px 0;color:#666">Quan tâm</td><td style="padding:8px 0">${esc(carLabel)}</td></tr>
+            ${lead.note ? `<tr><td style="padding:8px 0;color:#666">Ghi chú</td><td style="padding:8px 0">${esc(lead.note)}</td></tr>` : ""}
+            <tr><td style="padding:8px 0;color:#666">Kênh</td><td style="padding:8px 0;font-weight:bold">${esc(channel)}${campaign ? `<br><span style="color:#666;font-weight:normal">${esc(campaign)}</span>` : ""}</td></tr>
+            <tr><td style="padding:8px 0;color:#666">Gửi từ</td><td style="padding:8px 0">${esc(pageText)}${touch?.landing ? ` <span style="color:#999">(vào web qua ${esc(touch.landing)})</span>` : ""}</td></tr>
             <tr><td style="padding:8px 0;color:#666">Thời gian</td><td style="padding:8px 0">${new Date().toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })}</td></tr>
           </table>
           <div style="margin-top:20px;text-align:center">
-            <a href="tel:${lead.phone}" style="display:inline-block;background:#BB162B;color:white;padding:12px 32px;border-radius:8px;text-decoration:none;font-weight:bold">
-              Gọi ngay ${lead.phone}
+            <a href="tel:${telHref}" style="display:inline-block;background:#BB162B;color:white;padding:12px 32px;border-radius:8px;text-decoration:none;font-weight:bold">
+              Gọi ngay ${esc(lead.phone)}
             </a>
           </div>
         </div>

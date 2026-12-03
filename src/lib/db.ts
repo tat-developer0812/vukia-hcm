@@ -1,4 +1,5 @@
 import { neon } from "@neondatabase/serverless";
+import type { Attribution } from "./attribution";
 
 export function getDb() {
   const url = process.env.DATABASE_URL;
@@ -16,6 +17,8 @@ export interface Lead {
   page: string | null;
   visitor_id: string | null;
   ip: string | null;
+  source: Attribution | null;
+  gclid: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -69,11 +72,13 @@ export async function insertLead(data: {
   page?: string;
   visitorId?: string;
   ip?: string;
+  source?: Attribution | null;
 }): Promise<Lead> {
   const sql = getDb();
+  const gclid = data.source?.last?.gclid ?? data.source?.first?.gclid ?? null;
   const rows = await sql`
-    INSERT INTO leads (name, phone, email, car, note, page, visitor_id, ip)
-    VALUES (${data.name}, ${data.phone}, ${data.email ?? null}, ${data.car ?? null}, ${data.note ?? null}, ${data.page ?? null}, ${data.visitorId ?? null}, ${data.ip ?? null})
+    INSERT INTO leads (name, phone, email, car, note, page, visitor_id, ip, source, gclid)
+    VALUES (${data.name}, ${data.phone}, ${data.email ?? null}, ${data.car ?? null}, ${data.note ?? null}, ${data.page ?? null}, ${data.visitorId ?? null}, ${data.ip ?? null}, ${data.source ? JSON.stringify(data.source) : null}::jsonb, ${gclid})
     RETURNING *
   `;
   return rows[0] as Lead;

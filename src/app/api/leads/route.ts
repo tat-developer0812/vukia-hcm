@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { countRecentLeadsByIp, findTodayLeadByPhoneOrEmail, insertLead, touchLead } from "@/lib/db";
 import { sendLeadNotification } from "@/lib/email";
+import { sanitizeAttribution } from "@/lib/attribution";
 
 export const runtime = "nodejs";
 
@@ -23,6 +24,7 @@ interface LeadBody {
   note?: string;
   page?: string;
   visitorId?: string;
+  source?: unknown;
   hp?: string;
 }
 
@@ -35,6 +37,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { name, phone, email, car, note, page, visitorId, hp } = body;
+  const source = sanitizeAttribution(body.source);
 
   // Honeypot: nếu trường ẩn có dữ liệu => bot. Trả 200 giả thành công, không lưu, không gửi mail.
   if (hp && hp.trim().length > 0) {
@@ -70,12 +73,13 @@ export async function POST(req: NextRequest) {
     }
 
     const lead = await insertLead({
-      name: name.trim(),
+      name: name.trim().slice(0, 255),
       phone: cleanPhone,
       email: cleanEmail,
       car: car?.trim() || undefined,
       note: note?.trim() || undefined,
-      page,
+      page: typeof page === "string" ? page.slice(0, 50) : undefined,
+      source,
       visitorId: visitorId?.trim()?.slice(0, 40) || undefined,
       ip: ip ?? undefined,
     });
@@ -87,6 +91,7 @@ export async function POST(req: NextRequest) {
       car: lead.car ?? undefined,
       note: lead.note ?? undefined,
       page: lead.page ?? undefined,
+      source,
     }).catch((err) => console.error("Email send failed:", err));
 
     return NextResponse.json({ status: "new" }, { status: 201 });

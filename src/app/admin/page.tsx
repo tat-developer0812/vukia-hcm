@@ -1,3 +1,7 @@
+import Link from "next/link";
+import { cookies } from "next/headers";
+import { ADMIN_COOKIE, isValidSession } from "@/lib/admin-auth";
+import { channelOf } from "@/lib/attribution";
 import {
   getLeadsWithStats,
   getRecentVisitors,
@@ -44,29 +48,47 @@ function shortVid(id: string): string {
 }
 
 interface PageProps {
-  searchParams: Promise<{ key?: string; visitor?: string }>;
+  searchParams: Promise<{ visitor?: string; error?: string }>;
 }
 
 export default async function AdminPage({ searchParams }: PageProps) {
-  const { key, visitor } = await searchParams;
-  const adminKey = process.env.ADMIN_KEY;
+  const { visitor, error } = await searchParams;
+  const cookieStore = await cookies();
 
-  // ── Lớp bảo vệ tối thiểu bằng key ──
-  if (!adminKey || key !== adminKey) {
+  // ── Đăng nhập bằng mật khẩu (cookie httpOnly), không đưa key lên URL ──
+  if (!isValidSession(cookieStore.get(ADMIN_COOKIE)?.value)) {
     return (
       <main className="min-h-screen flex items-center justify-center bg-gray-50 p-6">
-        <div className="bg-white rounded-xl shadow p-8 max-w-md text-center">
-          <h1 className="text-lg font-bold text-gray-800">🔒 Khu vực quản trị</h1>
-          <p className="text-sm text-gray-500 mt-2">
-            Cần khóa truy cập. Mở trang bằng đường dẫn{" "}
-            <code className="bg-gray-100 px-1 rounded">/admin?key=...</code>
-          </p>
-        </div>
+        <form
+          method="post"
+          action="/api/admin/login"
+          className="bg-white rounded-xl shadow p-8 w-full max-w-sm space-y-4"
+        >
+          <h1 className="text-lg font-bold text-gray-800 text-center">🔒 Khu vực quản trị</h1>
+          {error && (
+            <p className="text-sm text-[#BB162B] text-center">Sai mật khẩu, thử lại.</p>
+          )}
+          <label htmlFor="admin-password" className="sr-only">Mật khẩu</label>
+          <input
+            id="admin-password"
+            name="password"
+            type="password"
+            required
+            autoFocus
+            autoComplete="current-password"
+            placeholder="Mật khẩu"
+            className="w-full px-4 py-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#BB162B]"
+          />
+          <button
+            type="submit"
+            className="w-full bg-[#BB162B] hover:bg-[#9a1022] text-white py-3 rounded-lg font-semibold text-sm"
+          >
+            Đăng nhập
+          </button>
+        </form>
       </main>
     );
   }
-
-  const qs = `key=${encodeURIComponent(key)}`;
 
   // ── Chế độ xem hành trình của 1 visitor ──
   if (visitor) {
@@ -74,9 +96,9 @@ export default async function AdminPage({ searchParams }: PageProps) {
     return (
       <main className="min-h-screen bg-gray-50 p-4 md:p-8">
         <div className="max-w-3xl mx-auto">
-          <a href={`/admin?${qs}`} className="text-sm text-[#BB162B] hover:underline">
+          <Link href="/admin" className="text-sm text-[#BB162B] hover:underline">
             ← Về danh sách
-          </a>
+          </Link>
           <h1 className="text-xl font-bold text-gray-800 mt-2">
             Hành trình khách <span className="font-mono">{shortVid(visitor)}</span>
           </h1>
@@ -142,6 +164,11 @@ export default async function AdminPage({ searchParams }: PageProps) {
           <p className="text-sm text-gray-500">
             Bấm vào một dòng để xem chi tiết khách đó đã làm gì trên web.
           </p>
+          <form method="post" action="/api/admin/logout" className="mt-2">
+            <button type="submit" className="text-xs text-gray-400 hover:text-[#BB162B] underline">
+              Đăng xuất
+            </button>
+          </form>
         </header>
 
         {/* Leads — đã có SĐT thật */}
@@ -156,6 +183,7 @@ export default async function AdminPage({ searchParams }: PageProps) {
                   <th className="px-4 py-3">Tên</th>
                   <th className="px-4 py-3">SĐT</th>
                   <th className="px-4 py-3">Xe quan tâm</th>
+                  <th className="px-4 py-3">Nguồn</th>
                   <th className="px-4 py-3">Gửi lúc</th>
                   <th className="px-4 py-3 text-center">Hành động</th>
                   <th className="px-4 py-3"></th>
@@ -167,6 +195,13 @@ export default async function AdminPage({ searchParams }: PageProps) {
                     <td className="px-4 py-3 font-medium text-gray-800">{l.name}</td>
                     <td className="px-4 py-3 font-mono text-[#BB162B]">{l.phone}</td>
                     <td className="px-4 py-3 text-gray-600">{l.car ?? "—"}</td>
+                    <td className="px-4 py-3 text-gray-600">
+                      <div>{l.source ? channelOf(l.source.last ?? l.source.first) : "—"}</div>
+                      {l.source?.last?.utm_campaign && (
+                        <div className="text-xs text-gray-400">{l.source.last.utm_campaign}</div>
+                      )}
+                      <div className="text-xs text-gray-400 font-mono">{l.page ?? ""}</div>
+                    </td>
                     <td className="px-4 py-3 text-gray-500">{fmt(l.created_at)}</td>
                     <td className="px-4 py-3 text-center text-gray-600">
                       {l.event_count}
@@ -174,7 +209,7 @@ export default async function AdminPage({ searchParams }: PageProps) {
                     <td className="px-4 py-3">
                       {l.visitor_id ? (
                         <a
-                          href={`/admin?${qs}&visitor=${encodeURIComponent(l.visitor_id)}`}
+                          href={`/admin?visitor=${encodeURIComponent(l.visitor_id)}`}
                           className="text-[#BB162B] hover:underline whitespace-nowrap"
                         >
                           Xem hành trình →
@@ -187,7 +222,7 @@ export default async function AdminPage({ searchParams }: PageProps) {
                 ))}
                 {leads.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-4 py-6 text-center text-gray-400">
+                    <td colSpan={7} className="px-4 py-6 text-center text-gray-400">
                       Chưa có lead nào.
                     </td>
                   </tr>
@@ -235,7 +270,7 @@ export default async function AdminPage({ searchParams }: PageProps) {
                     <td className="px-4 py-3 text-gray-500">{fmt(v.last_seen)}</td>
                     <td className="px-4 py-3">
                       <a
-                        href={`/admin?${qs}&visitor=${encodeURIComponent(v.visitor_id)}`}
+                        href={`/admin?visitor=${encodeURIComponent(v.visitor_id)}`}
                         className="text-[#BB162B] hover:underline whitespace-nowrap"
                       >
                         Xem hành trình →

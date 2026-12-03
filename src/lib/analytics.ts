@@ -1,6 +1,7 @@
 import { track } from "@vercel/analytics";
 import { sendGAEvent } from "@next/third-parties/google";
 import { getVisitorId } from "./visitor";
+import { currentAdParams } from "./attribution";
 
 // Chỉ bắn analytics khi đã deploy (production). `next dev` ở localhost có
 // NODE_ENV='development' => không gửi gì, tránh làm bẩn GA4 + DB thật bằng dữ liệu test.
@@ -59,7 +60,8 @@ export const trackPageView = (path: string) => {
     const payload = JSON.stringify({
       visitorId: getVisitorId(),
       name: "pageview",
-      props: {},
+      // Ghi kèm gclid/utm nếu có trên URL => biết lượt xem nào đến từ quảng cáo
+      props: currentAdParams(),
       path,
       referrer: document.referrer || undefined,
     });

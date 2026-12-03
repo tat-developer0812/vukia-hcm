@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { useModal } from "@/context/ModalContext";
 import type { Car } from "@/lib/data";
@@ -7,6 +8,9 @@ import QuoteForm from "./QuoteForm";
 
 export default function QuoteModal({ cars }: { cars: Car[] }) {
   const { isOpen, defaultCar, closeModal } = useModal();
+  const pathname = usePathname();
+  // Ghi rõ form mở từ trang nào (trước đây thiếu => lead bị ghi "unknown")
+  const page = `modal:${pathname === "/" ? "home" : (pathname ?? "").replace(/^\//, "")}`.slice(0, 50);
 
   useEffect(() => {
     if (isOpen) {
@@ -45,7 +49,7 @@ export default function QuoteModal({ cars }: { cars: Car[] }) {
           </button>
         </div>
         <div className="p-6">
-          <QuoteForm cars={cars} defaultCar={defaultCar} onSuccess={closeModal} />
+          <QuoteForm cars={cars} defaultCar={defaultCar} page={page} onSuccess={closeModal} />
         </div>
       </div>
     </div>
