@@ -7,6 +7,13 @@ import QuoteButton from "@/components/QuoteButton";
 import CarDetailTracker from "@/components/CarDetailTracker";
 import { getCars, getPromotions, cleanCarName, parseVndPrice, currentMonthLabel, buildCarFaqs } from "@/lib/data";
 
+
+// Dòng xe có landing riêng (giá lăn bánh, trả góp, lái thử) → link nội bộ từ trang chi tiết
+const LANDINGS: Record<string, { href: string; label: string }> = {
+  "kia-carens": { href: "/kia-carens-gia-lan-banh-tra-gop-go-vap", label: "Giá lăn bánh & trả góp Kia Carens tại TP.HCM" },
+  "kia-sportage": { href: "/kia-sportage-2026-lai-thu-go-vap", label: "Giá lăn bánh & lái thử Kia Sportage 2026" },
+  "new-kia-carnival": { href: "/kia-carnival-2026-lai-thu-go-vap", label: "Giá lăn bánh & lái thử Kia Carnival 2026" },
+};
 export async function generateStaticParams() {
   const cars = await getCars();
   return cars.map((c) => ({ slug: c.slug }));
@@ -220,6 +227,23 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
                 * Giá trên là giá niêm yết, chưa bao gồm phụ kiện và ưu đãi. Liên hệ để nhận báo giá tốt nhất.
               </p>
             </div>
+
+            {/* Link sang landing giá lăn bánh / trả góp (nếu dòng xe có landing riêng) */}
+            {LANDINGS[car.slug] && (
+              <Link
+                href={LANDINGS[car.slug].href}
+                className="flex items-center gap-4 bg-[#BB162B]/5 border border-[#BB162B]/30 hover:border-[#BB162B] rounded-2xl p-5 shadow-sm transition-colors group"
+              >
+                <div className="w-10 h-10 bg-[#BB162B] rounded-xl flex items-center justify-center shrink-0">
+                  <CheckCircle className="text-white" size={18} />
+                </div>
+                <div className="flex-1">
+                  <p className="font-black text-sm text-[#05141F]">{LANDINGS[car.slug].label}</p>
+                  <p className="text-xs text-gray-500 mt-0.5">Bảng giá · cách tính lăn bánh · trả góp · lái thử</p>
+                </div>
+                <ChevronRight size={16} className="text-gray-400 group-hover:text-[#BB162B] transition-colors" />
+              </Link>
+            )}
 
             {/* Maintenance CTA */}
             <Link

@@ -1,6 +1,24 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // URL của web cũ (WordPress) vẫn còn khách/Google truy cập → chuyển 308 sang trang mới tương ứng
+  // thay vì 404, giữ lại traffic và uy tín SEO cũ.
+  async redirects() {
+    const r = (source: string, destination: string) => ({ source, destination, permanent: true });
+    return [
+      r("/kia-sedona", "/new-kia-carnival"),
+      r("/kia-carens-new-generation.html", "/kia-carens"),
+      r("/gia-xe-kia-morning.html", "/kia-new-morning-2025"),
+      r("/kia-new-seltos-moi-nhat.html", "/new-kia-seltos"),
+      r("/kia-seltos-2.html", "/new-kia-seltos"),
+      r("/kia-cerato", "/kia-k3"),
+      r("/bang-gia-xe", "/"),
+      r("/ho-tro-mua-xe", "/thu-tuc-tra-gop-xe-kia"),
+      r("/tu-van-phu-kien", "/lien-he-kia-ho-chi-minh"),
+      r("/sitemap_index.xml", "/sitemap.xml"),
+      r("/page-sitemap.xml", "/sitemap.xml"),
+    ];
+  },
   images: {
     // Next 16 mặc định chỉ cho phép quality [75]; mở thêm 90 để ảnh xe nét hơn.
     qualities: [75, 90],

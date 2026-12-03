@@ -40,6 +40,7 @@ export async function sendLeadNotification(lead: LeadEmailData): Promise<void> {
     maintenance: "Bảo dưỡng",
     article_sportage: "Landing Sportage",
     article_carnival: "Landing Carnival",
+    article_carens: "Landing Carens",
   };
   const pageText = pageLabel[lead.page ?? ""] ?? lead.page ?? "—";
   const touch = lead.source?.last ?? lead.source?.first;

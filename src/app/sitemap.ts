@@ -4,13 +4,14 @@ import { getCars } from "@/lib/data";
 const baseUrl = "https://www.kiagovaphcm.com";
 
 const STATIC_LAST_MODIFIED = {
-  home: "2026-05-19",
+  home: "2026-12-03",
   baoduong: "2026-04-15",
   gioithieu: "2026-01-10",
   laithu: "2026-04-15",
   tragop: "2026-04-15",
   carnivalArticle: "2026-05-19",
   sportageArticle: "2026-06-12",
+  carensArticle: "2026-12-03",
   lienhe: "2026-01-10",
 } as const;
 
@@ -30,6 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/dang-ky-lai-thu-xe-kia`, lastModified: new Date(STATIC_LAST_MODIFIED.laithu), changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/thu-tuc-tra-gop-xe-kia`, lastModified: new Date(STATIC_LAST_MODIFIED.tragop), changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/kia-sportage-2026-lai-thu-go-vap`, lastModified: new Date(STATIC_LAST_MODIFIED.sportageArticle), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/kia-carens-gia-lan-banh-tra-gop-go-vap`, lastModified: new Date(STATIC_LAST_MODIFIED.carensArticle), changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/kia-carnival-2026-lai-thu-go-vap`, lastModified: new Date(STATIC_LAST_MODIFIED.carnivalArticle), changeFrequency: "monthly", priority: 0.5 },
     { url: `${baseUrl}/lien-he-kia-ho-chi-minh`, lastModified: new Date(STATIC_LAST_MODIFIED.lienhe), changeFrequency: "monthly", priority: 0.6 },
     ...carPages,

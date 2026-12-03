@@ -67,6 +67,9 @@ export default async function HomePage() {
           <Link href="/kia-sportage-2026-lai-thu-go-vap" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <Star size={15} /> Kia Sportage 2026 – Giá &amp; lái thử Gò Vấp
           </Link>
+          <Link href="/kia-carens-gia-lan-banh-tra-gop-go-vap" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+            <Star size={15} /> Kia Carens 7 chỗ – Giá lăn bánh
+          </Link>
           <Link href="/dang-ky-lai-thu-xe-kia" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <Star size={15} /> Đăng ký lái thử miễn phí
           </Link>
