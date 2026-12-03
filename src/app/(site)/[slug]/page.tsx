@@ -26,7 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!car) return {};
   const name = cleanCarName(car.name);
   const url = `https://www.kiagovaphcm.com/${slug}`;
-  const title = `${name} – Giá từ ${car.startPrice} tại KIA Gò Vấp HCM`;
+  // Người dùng tìm "giá xe kia k3", "kia k3 giá bao nhiêu" → đưa "Giá xe" lên đầu, kèm tháng để thấy bảng giá mới
+  const prices = car.variants.map((v) => parseVndPrice(v.price)).filter((n): n is number => n !== null);
+  const low = prices.length ? Math.min(...prices) : parseVndPrice(car.startPrice);
+  const fromText = low ? `${Math.round(low / 1_000_000)} triệu` : car.startPrice;
+  const title = `Giá xe ${name} ${currentMonthLabel()} – Từ ${fromText}, Lăn Bánh & Trả Góp HCM`;
   const description = `${car.description} Xem bảng giá lăn bánh, trả góp & đặt lịch lái thử tại KIA Gò Vấp – 189 Nguyễn Oanh. Hotline 0931.456.204.`;
   return {
     title,

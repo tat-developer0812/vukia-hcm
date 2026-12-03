@@ -10,9 +10,10 @@ const HOTLINE_DISPLAY = "0931.456.204";
 const HOTLINE_TEL = "0931456204";
 const DEALER_ADDRESS = "189 Nguyễn Oanh, Phường 10, Quận Gò Vấp, TP HCM";
 const PUBLISHED = "2026-06-12";
+const MODIFIED = "2026-12-03";
 
 export const metadata: Metadata = {
-  title: "Kia Sportage 2026: Giá Lăn Bánh, Trả Góp & Lái Thử tại TP.HCM | Kia Gò Vấp",
+  title: "Kia Sportage 2026 (5 Chỗ): Giá Lăn Bánh, Trả Góp & Lái Thử TP.HCM",
   description:
     "Kia Sportage 2026 tại TP.HCM – SUV 5 chỗ thế hệ mới. Xem bảng giá lăn bánh, ưu đãi giảm tới 20 triệu, hỗ trợ trả góp 80% & đặt lịch lái thử miễn phí tại Kia Gò Vấp – 189 Nguyễn Oanh. Hotline 0931.456.204.",
   keywords:
@@ -35,7 +36,7 @@ const articleJsonLd = {
     "Đánh giá nhanh Kia Sportage 2026 và hướng dẫn đặt lịch lái thử miễn phí tại Kia Gò Vấp.",
   inLanguage: "vi-VN",
   datePublished: PUBLISHED,
-  dateModified: PUBLISHED,
+  dateModified: MODIFIED,
   mainEntityOfPage: PAGE_URL,
   author: {
     "@type": "Organization",
@@ -73,10 +74,10 @@ const faqJsonLd = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "Kia Sportage 2026 có mấy phiên bản và mấy chỗ ngồi?",
+      name: "Kia Sportage 2026 có mấy chỗ ngồi?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Kia Sportage 2026 là SUV 5 chỗ, có các bản máy xăng và bản Hybrid, với nhiều cấu hình trang bị khác nhau.",
+        text: "Kia Sportage 2026 có 5 chỗ ngồi (2 hàng ghế), thuộc phân khúc SUV hạng C. Sportage không có bản 7 chỗ — nếu cần 7 chỗ, khách thường cân nhắc Kia Carens hoặc Kia Sorento.",
       },
     },
     {
@@ -216,6 +217,21 @@ export default async function SportageArticlePage() {
                   quan tâm nhất nhờ thiết kế hiện đại, nhiều công nghệ và lựa chọn động cơ Hybrid tiết kiệm.
                   Nếu bạn đang tìm SUV gia đình tầm giá hợp lý, dưới đây là những điểm nhanh về{" "}
                   <strong>Kia Sportage 2026</strong> – và cách lái thử ngay tại Gò Vấp.
+                </p>
+              </section>
+
+              <section className="bg-[#05141F]/5 border-l-4 border-[#BB162B] rounded-r-2xl p-5">
+                <h2 className="font-black text-[#05141F] text-lg mb-1">Kia Sportage 2026 có mấy chỗ?</h2>
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  <strong>5 chỗ ngồi</strong> (2 hàng ghế) – SUV hạng C. Cần xe 7 chỗ? Xem{" "}
+                  <Link href="/kia-carens-gia-lan-banh-tra-gop-go-vap" className="text-[#BB162B] font-semibold hover:underline">
+                    Kia Carens 7 chỗ
+                  </Link>{" "}
+                  hoặc{" "}
+                  <Link href="/new-kia-sorento" className="text-[#BB162B] font-semibold hover:underline">
+                    Kia Sorento
+                  </Link>
+                  .
                 </p>
               </section>
 

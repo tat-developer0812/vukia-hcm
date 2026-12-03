@@ -4,9 +4,9 @@ import { getContact } from "@/lib/data";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Showroom KIA Gò Vấp – Đại Lý Chính Hãng 189 Nguyễn Oanh | KIA HCM",
+  title: "Showroom KIA 189 Nguyễn Oanh, P.10, Gò Vấp – Giờ Mở Cửa & Chỉ Đường",
   description:
-    "Showroom KIA Gò Vấp tại 189 Nguyễn Oanh, Phường 10, Quận Gò Vấp, TP HCM. Đại lý KIA chính hãng THACO, đội ngũ tư vấn chuyên nghiệp, bảo hành 5 năm/150.000km.",
+    "KIA Gò Vấp – 189 Nguyễn Oanh, Phường 10, Quận Gò Vấp, TP HCM. Mở cửa 7:30–21:00 cả tuần. Xem xe, lái thử, báo giá lăn bánh, bảo dưỡng chính hãng. Hotline 0931.456.204.",
   alternates: { canonical: "https://www.kiagovaphcm.com/gioi-thieu-kia-go-vap" },
   openGraph: {
     title: "Showroom KIA Gò Vấp – Đại Lý Chính Hãng 189 Nguyễn Oanh",

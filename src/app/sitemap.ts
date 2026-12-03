@@ -6,11 +6,11 @@ const baseUrl = "https://www.kiagovaphcm.com";
 const STATIC_LAST_MODIFIED = {
   home: "2026-12-03",
   baoduong: "2026-04-15",
-  gioithieu: "2026-01-10",
+  gioithieu: "2026-12-03",
   laithu: "2026-04-15",
   tragop: "2026-04-15",
   carnivalArticle: "2026-05-19",
-  sportageArticle: "2026-06-12",
+  sportageArticle: "2026-12-03",
   carensArticle: "2026-12-03",
   lienhe: "2026-01-10",
 } as const;
