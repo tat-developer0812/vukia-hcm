@@ -45,3 +45,11 @@ body {
   background: #BB162B;
   margin-top: 10px;
 }
+
+/* Tuyết rơi cho theme Noel (components/season/Snow.tsx) */
+@keyframes snowfall {
+  0% { transform: translate3d(0, -10px, 0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate3d(24px, 520px, 0); opacity: 0; }
+}
+.snowflake { animation-name: snowfall; animation-timing-function: linear; animation-iteration-count: infinite; }

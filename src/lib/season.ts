@@ -3,7 +3,7 @@ import type { SeasonCampaign } from "./season-shared";
 
 export * from "./season-shared";
 
-const QUERY = `*[_type == "seasonalCampaign" && defined(startDate) && defined(endDate)] | order(startDate desc){
+const QUERY = `*[_type == "seasonalCampaign" && defined(startDate) && defined(endDate) && enabled != false] | order(startDate desc){
   "id": _id, title, theme, startDate, endDate, barText, countdownTo, countdownLabel, ctaLabel,
   headline, "items": coalesce(items, []),
   "carOffers": coalesce(carOffers[defined(car)]{ "carSlug": car->slug.current, "carName": car->name, text }, []),

@@ -20,6 +20,7 @@ export const seasonalCampaign = defineType({
       type: "string",
       options: {
         list: [
+          { title: "Giáng sinh / Noel (xanh thông – đỏ, tuyết rơi)", value: "noel" },
           { title: "Cuối năm (đỏ – vàng)", value: "cuoi-nam" },
           { title: "Đón Tết (đỏ – vàng, hoa mai)", value: "tet" },
           { title: "Nghỉ Tết (chúc mừng năm mới)", value: "nghi-tet" },
@@ -28,6 +29,14 @@ export const seasonalCampaign = defineType({
         layout: "radio",
       },
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: "enabled",
+      title: "Đang bật",
+      type: "boolean",
+      description:
+        "Tắt để ẩn chiến dịch này ngay (web tự chuyển sang chiến dịch khác đang trong thời gian chạy, hoặc về giao diện thường). Web cập nhật trong ~1 phút.",
+      initialValue: true,
     }),
     defineField({
       name: "startDate",
@@ -125,7 +134,10 @@ export const seasonalCampaign = defineType({
   ],
   orderings: [{ title: "Ngày bắt đầu", name: "startAsc", by: [{ field: "startDate", direction: "asc" }] }],
   preview: {
-    select: { title: "title", start: "startDate", end: "endDate" },
-    prepare: ({ title, start, end }) => ({ title, subtitle: `${start ?? "?"} → ${end ?? "?"}` }),
+    select: { title: "title", start: "startDate", end: "endDate", enabled: "enabled" },
+    prepare: ({ title, start, end, enabled }) => ({
+      title: `${enabled === false ? "⏸ " : ""}${title}`,
+      subtitle: `${start ?? "?"} → ${end ?? "?"}${enabled === false ? " · ĐANG TẮT" : ""}`,
+    }),
   },
 });

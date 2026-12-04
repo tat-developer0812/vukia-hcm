@@ -4,7 +4,7 @@ import { CheckCircle, ChevronRight, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import QuoteForm from "@/components/QuoteForm";
 import SeasonPromo from "@/components/season/SeasonPromo";
-import Blossom from "@/components/season/Blossom";
+import SeasonDecor from "@/components/season/SeasonDecor";
 import { getCars, getPromotions, cleanCarName, parseVndPrice, currentMonthLabel } from "@/lib/data";
 import { getActiveCampaign, formatVnDate, type SeasonCampaign } from "@/lib/season";
 
@@ -17,6 +17,11 @@ function seoTitle(c: SeasonCampaign | null): { title: string; h1: string } {
   const month = currentMonthLabel(); // "tháng 12/2026"
   const year = month.split("/")[1];
   switch (c?.theme) {
+    case "noel":
+      return {
+        title: `Khuyến Mãi Xe Kia Giáng Sinh ${year} – Ưu Đãi Noel tại Gò Vấp HCM`,
+        h1: `Khuyến mãi xe Kia mùa Giáng sinh ${year} – ưu đãi Noel tại Kia Gò Vấp`,
+      };
     case "cuoi-nam":
       return {
         title: `Khuyến Mãi Xe Kia ${capitalize(month)} – Ưu Đãi Cuối Năm tại Gò Vấp HCM`,
@@ -118,7 +123,7 @@ export default async function PromotionPage() {
         </div>
 
         <div className="relative overflow-hidden bg-[#05141F] text-white px-4 pt-10 pb-6 text-center">
-          {campaign && <Blossom kind={campaign.theme === "khai-xuan" ? "dao" : "mai"} className="absolute -top-4 -left-6 w-40 md:w-56 opacity-60" flip />}
+          {campaign && <SeasonDecor theme={campaign.theme} className="absolute -top-4 -left-6 w-40 md:w-56 opacity-60" flip />}
           <h1 className="relative text-2xl md:text-4xl font-black leading-tight max-w-4xl mx-auto">{h1}</h1>
           <p className="relative text-gray-300 text-sm mt-3 max-w-2xl mx-auto">
             Tổng hợp ưu đãi đang áp dụng, giá niêm yết các dòng xe Kia và cách nhận báo giá lăn bánh tốt nhất tại showroom

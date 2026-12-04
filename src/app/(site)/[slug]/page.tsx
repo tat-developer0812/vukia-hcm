@@ -269,7 +269,7 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
             {/* Promotions: ưu đãi theo mùa (có hạn) nếu đang có chiến dịch, không thì danh sách chung */}
             <div
               className={`bg-gradient-to-r ${
-                campaign ? SEASON_STYLE[campaign.theme].section : "from-[#05141F] to-[#1a3a5c]"
+                campaign ? (SEASON_STYLE[campaign.theme] ?? SEASON_STYLE["cuoi-nam"]).section : "from-[#05141F] to-[#1a3a5c]"
               } rounded-2xl p-6 text-white`}
             >
               <h2 className="text-lg font-black mb-1">
@@ -279,14 +279,14 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
                 <p className="text-xs text-white/70 mb-3">Áp dụng đến {formatVnDate(campaign.endDate)}</p>
               )}
               {carOffer && (
-                <p className={`${SEASON_STYLE[campaign!.theme].chip} text-sm font-black rounded-xl px-4 py-2.5 mb-4`}>
+                <p className={`${(SEASON_STYLE[campaign!.theme] ?? SEASON_STYLE["cuoi-nam"]).chip} text-sm font-black rounded-xl px-4 py-2.5 mb-4`}>
                   🎁 {name}: {carOffer}
                 </p>
               )}
               <div className={`grid grid-cols-1 sm:grid-cols-2 gap-3 ${campaign ? "" : "mt-3"}`}>
                 {(campaign?.items.length ? campaign.items : promotions).map((p, i) => (
                   <div key={i} className="flex items-start gap-2">
-                    <CheckCircle size={16} className={`${campaign ? SEASON_STYLE[campaign.theme].accent : "text-[#BB162B]"} mt-0.5 shrink-0`} />
+                    <CheckCircle size={16} className={`${campaign ? (SEASON_STYLE[campaign.theme] ?? SEASON_STYLE["cuoi-nam"]).accent : "text-[#BB162B]"} mt-0.5 shrink-0`} />
                     <span className="text-sm text-gray-200">{p}</span>
                   </div>
                 ))}

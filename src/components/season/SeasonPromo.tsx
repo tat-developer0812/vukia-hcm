@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CheckCircle, ChevronRight } from "lucide-react";
-import Blossom from "./Blossom";
+import SeasonDecor from "./SeasonDecor";
+import Snow from "./Snow";
 import QuoteButton from "@/components/QuoteButton";
 import { SEASON_STYLE, formatVnDate, type SeasonCampaign } from "@/lib/season-shared";
 
@@ -16,12 +17,12 @@ export default function SeasonPromo({
 }) {
   const style = SEASON_STYLE[campaign.theme] ?? SEASON_STYLE["cuoi-nam"];
   const Heading = headingLevel;
-  const blossom = campaign.theme === "khai-xuan" ? "dao" : "mai";
 
   return (
     <section className={`relative overflow-hidden bg-gradient-to-br ${style.section} py-12 px-4`}>
-      <Blossom kind={blossom} className="absolute -top-2 -right-4 w-48 md:w-72 opacity-70" />
-      <Blossom kind={blossom} flip className="absolute -bottom-6 -left-6 w-40 md:w-60 opacity-40 rotate-180" />
+      {campaign.theme === "noel" && <Snow />}
+      <SeasonDecor theme={campaign.theme} className="absolute -top-2 -right-4 w-48 md:w-72 opacity-70" />
+      <SeasonDecor theme={campaign.theme} flip className="absolute -bottom-6 -left-6 w-40 md:w-60 opacity-40 rotate-180" />
 
       <div className="relative max-w-7xl mx-auto">
         <div className="text-center mb-8">

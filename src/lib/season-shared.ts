@@ -1,5 +1,5 @@
 // Kiểu dữ liệu + màu theo mùa, dùng được cả client lẫn server (không import Sanity client).
-export type SeasonTheme = "cuoi-nam" | "tet" | "nghi-tet" | "khai-xuan";
+export type SeasonTheme = "noel" | "cuoi-nam" | "tet" | "nghi-tet" | "khai-xuan";
 
 export interface SeasonCampaign {
   id: string;
@@ -21,6 +21,7 @@ export interface SeasonCampaign {
 
 // Màu theo mùa. Giữ đỏ Kia làm chủ đạo, thêm vàng Tết.
 export const SEASON_STYLE: Record<SeasonTheme, { bar: string; barText: string; accent: string; section: string; chip: string; label: string }> = {
+  noel: { bar: "bg-[#14532D]", barText: "text-[#FDE68A]", accent: "text-[#FACC15]", section: "from-[#052e16] via-[#14532D] to-[#166534]", chip: "bg-[#FACC15] text-[#14532D]", label: "Ưu đãi Giáng sinh" },
   "cuoi-nam": { bar: "bg-[#BB162B]", barText: "text-[#FFE08A]", accent: "text-[#FFD24D]", section: "from-[#5c0a14] via-[#8f1022] to-[#BB162B]", chip: "bg-[#FFD24D] text-[#5c0a14]", label: "Ưu đãi cuối năm" },
   tet: { bar: "bg-[#A50F22]", barText: "text-[#FFE08A]", accent: "text-[#FFD24D]", section: "from-[#4a0710] via-[#8a0d1e] to-[#B3122A]", chip: "bg-[#FFD24D] text-[#4a0710]", label: "Ưu đãi đón Tết" },
   "nghi-tet": { bar: "bg-[#A50F22]", barText: "text-[#FFE08A]", accent: "text-[#FFD24D]", section: "from-[#4a0710] via-[#8a0d1e] to-[#B3122A]", chip: "bg-[#FFD24D] text-[#4a0710]", label: "Chúc mừng năm mới" },
