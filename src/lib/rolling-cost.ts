@@ -35,9 +35,7 @@ export function estimateRollingCost(listPrice: number, seats: number): RollingCo
   };
 }
 
-export function formatVnd(n: number): string {
-  return `${n.toLocaleString("vi-VN")} đ`;
-}
+export { formatVnd } from "./data";
 
 /** Số chỗ từ chuỗi Sanity ("7", "7-8", "5 chỗ") → lấy số lớn nhất. */
 export function seatsOf(s: string | undefined): number {

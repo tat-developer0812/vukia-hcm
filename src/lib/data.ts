@@ -3,7 +3,8 @@ import { client } from "../sanity/client";
 
 export interface CarVariant {
   name: string;
-  price: string;
+  price: string; // đã định dạng, VD "548.000.000 đ"
+  priceValue?: number; // VND
 }
 
 export interface Car {
@@ -125,7 +126,7 @@ const CARS_QUERY = `*[_type == "car"] | order(order asc, shortName asc) {
   "heroImage": coalesce(heroImageAsset.asset->url, heroImage),
   category,
   description,
-  "variants": variants[]{ name, price },
+  "variants": variants[]{ name, price, priceValue },
   specs,
   "updatedAt": _updatedAt
 }`;
@@ -155,14 +156,36 @@ type RawCar = Omit<Car, "variants" | "specs" | "updatedAt"> & {
   updatedAt: string | null;
 };
 
+/** 548000000 → "548 triệu"; 1225000000 → "1,225 tỷ" */
+export function formatPriceShort(n: number): string {
+  if (n >= 1_000_000_000) return `${(n / 1_000_000_000).toFixed(3).replace(/\.?0+$/, "").replace(".", ",")} tỷ`;
+  return `${Math.round(n / 1_000_000)} triệu`;
+}
+
+export function formatVnd(n: number): string {
+  return `${n.toLocaleString("vi-VN")} đ`;
+}
+
 export async function getCars(): Promise<Car[]> {
   const cars = await client.fetch<RawCar[]>(CARS_QUERY, {}, CARS_OPTS);
-  return (cars ?? []).map((c) => ({
-    ...c,
-    variants: c.variants ?? [],
-    specs: c.specs ?? EMPTY_SPECS,
-    updatedAt: c.updatedAt ?? new Date().toISOString(),
-  }));
+  return (cars ?? []).map((c) => {
+    // Giá chuẩn là priceValue (số); dữ liệu cũ dạng chữ vẫn đọc được để không vỡ trang
+    const variants = (c.variants ?? []).map((v) => {
+      const value = typeof v.priceValue === "number" && v.priceValue > 0 ? v.priceValue : parseVndPrice(v.price);
+      return { name: cleanCarName(v.name ?? ""), price: value ? formatVnd(value) : v.price ?? "", priceValue: value ?? undefined };
+    });
+    const values = variants.map((v) => v.priceValue).filter((n): n is number => typeof n === "number");
+    return {
+      ...c,
+      name: cleanCarName(c.name ?? ""),
+      shortName: cleanCarName(c.shortName ?? ""),
+      // "Giá từ" luôn = phiên bản rẻ nhất → không còn lệch giữa ô "giá từ" và bảng phiên bản
+      startPrice: values.length ? formatVnd(Math.min(...values)) : c.startPrice,
+      variants,
+      specs: c.specs ?? EMPTY_SPECS,
+      updatedAt: c.updatedAt ?? new Date().toISOString(),
+    };
+  });
 }
 
 export async function getPromotions(): Promise<string[]> {

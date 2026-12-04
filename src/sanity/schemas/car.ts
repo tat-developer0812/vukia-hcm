@@ -45,10 +45,11 @@ export const car = defineType({
     }),
     defineField({
       name: "startPrice",
-      title: "Giá từ",
+      title: "Giá từ (cũ – không cần nhập)",
       type: "string",
-      description: "VD: 480.000.000 đ",
-      validation: (Rule) => Rule.required().max(30),
+      description: "Web tự lấy giá phiên bản thấp nhất. Chỉ dùng khi xe chưa có phiên bản nào.",
+      hidden: ({ document }) => Array.isArray(document?.variants) && document.variants.length > 0,
+      validation: (Rule) => Rule.max(30),
     }),
     defineField({
       name: "downPayment",
@@ -101,10 +102,28 @@ export const car = defineType({
           name: "variant",
           fields: [
             { name: "name", title: "Tên phiên bản", type: "string", validation: (R) => R.required() },
-            { name: "price", title: "Giá", type: "string", validation: (R) => R.required() },
+            {
+              name: "priceValue",
+              title: "Giá niêm yết (VNĐ)",
+              type: "number",
+              description: "Chỉ nhập số, VD: 548000000. Web tự hiển thị 548.000.000 đ và tự tính giá lăn bánh.",
+              validation: (R) => R.required().min(100_000_000).max(10_000_000_000).integer(),
+            },
+            {
+              name: "price",
+              title: "Giá dạng chữ (cũ)",
+              type: "string",
+              description: "Không cần nhập — dùng 'Giá niêm yết (VNĐ)' ở trên.",
+              hidden: ({ value }) => !value,
+              readOnly: true,
+            },
           ],
           preview: {
-            select: { title: "name", subtitle: "price" },
+            select: { title: "name", price: "priceValue", legacy: "price" },
+            prepare: ({ title, price, legacy }) => ({
+              title,
+              subtitle: typeof price === "number" ? `${price.toLocaleString("vi-VN")} đ` : legacy,
+            }),
           },
         },
       ],

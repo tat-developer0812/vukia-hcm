@@ -5,7 +5,7 @@ import { CheckCircle, ChevronRight, ArrowLeft, Wrench } from "lucide-react";
 import QuoteForm from "@/components/QuoteForm";
 import QuoteButton from "@/components/QuoteButton";
 import CarDetailTracker from "@/components/CarDetailTracker";
-import { getCars, getPromotions, cleanCarName, parseVndPrice, currentMonthLabel, buildCarFaqs } from "@/lib/data";
+import { getCars, getPromotions, cleanCarName, parseVndPrice, currentMonthLabel, buildCarFaqs, formatPriceShort } from "@/lib/data";
 import { getActiveCampaign, SEASON_STYLE, formatVnDate } from "@/lib/season";
 import { getPostsForCar } from "@/lib/posts";
 import { getSite, dealerRef } from "@/lib/site";
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // Người dùng tìm "giá xe kia k3", "kia k3 giá bao nhiêu" → đưa "Giá xe" lên đầu, kèm tháng để thấy bảng giá mới
   const prices = car.variants.map((v) => parseVndPrice(v.price)).filter((n): n is number => n !== null);
   const low = prices.length ? Math.min(...prices) : parseVndPrice(car.startPrice);
-  const fromText = low ? `${Math.round(low / 1_000_000)} triệu` : car.startPrice;
+  const fromText = low ? formatPriceShort(low) : car.startPrice;
   const title = `Giá xe ${name} ${currentMonthLabel()} – Từ ${fromText}, Lăn Bánh & Trả Góp HCM`;
   const description = `${car.description} Xem bảng giá lăn bánh, trả góp & đặt lịch lái thử tại KIA Gò Vấp – ${site.streetAddress}. Hotline ${site.hotline}.`;
   return {
@@ -204,7 +204,7 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
                   { label: "Hộp số", value: car.specs.transmission },
                   { label: "Số chỗ", value: car.specs.seats },
                   { label: "Nhiên liệu", value: car.specs.fuel },
-                ].map((spec) => (
+                ].filter((spec) => spec.value?.trim()).map((spec) => (
                   <div key={spec.label} className="bg-gray-50 rounded-xl p-3">
                     <p className="text-xs text-gray-400 mb-1">{spec.label}</p>
                     <p className="font-bold text-sm text-[#05141F]">{spec.value}</p>
