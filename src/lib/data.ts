@@ -62,7 +62,7 @@ export function currentMonthLabel(): string {
 }
 
 // Dựng FAQ động theo dữ liệu từng xe (hiển thị + dùng cho FAQPage schema).
-export function buildCarFaqs(car: Car, site: Site): { q: string; a: string }[] {
+export function buildCarFaqs(car: Car, site: Site, rollingFrom?: number): { q: string; a: string }[] {
   const name = cleanCarName(car.name);
   const faqs: { q: string; a: string }[] = [];
 
@@ -77,6 +77,14 @@ export function buildCarFaqs(car: Car, site: Site): { q: string; a: string }[] {
     q: `Giá xe ${name} bao nhiêu?`,
     a: `${name} có giá niêm yết từ ${car.startPrice}${rangeText}. Giá lăn bánh tại TP.HCM còn tùy phiên bản, mức khuyến mãi từng tháng và phí trước bạ — liên hệ KIA Gò Vấp ${site.hotline} để nhận báo giá lăn bánh chính xác.`,
   });
+
+  // 1b) Giá lăn bánh (tạm tính TP.HCM)
+  if (rollingFrom) {
+    faqs.push({
+      q: `Giá lăn bánh ${name} tại TP.HCM bao nhiêu?`,
+      a: `Giá lăn bánh ${name} tại TP.HCM tạm tính từ khoảng ${formatVnd(rollingFrom)} cho bản thấp nhất, gồm giá xe, lệ phí trước bạ 10%, phí biển số 20 triệu, phí đường bộ, bảo hiểm bắt buộc và đăng kiểm — chưa trừ khuyến mãi. Gọi ${site.hotline} để nhận giá lăn bánh đã trừ ưu đãi tháng này.`,
+    });
+  }
 
   // 2) Phiên bản
   if (car.variants.length) {

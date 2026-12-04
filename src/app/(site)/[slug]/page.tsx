@@ -5,10 +5,11 @@ import { CheckCircle, ChevronRight, ArrowLeft, Wrench } from "lucide-react";
 import QuoteForm from "@/components/QuoteForm";
 import QuoteButton from "@/components/QuoteButton";
 import CarDetailTracker from "@/components/CarDetailTracker";
-import { getCars, getPromotions, cleanCarName, parseVndPrice, currentMonthLabel, buildCarFaqs, formatPriceShort, toCarOptions } from "@/lib/data";
+import { getCars, getPromotions, cleanCarName, parseVndPrice, currentMonthLabel, buildCarFaqs, formatPriceShort, formatVnd, toCarOptions } from "@/lib/data";
 import { getActiveCampaign, SEASON_STYLE, formatVnDate } from "@/lib/season";
 import { getPostsForCar } from "@/lib/posts";
 import { getSite, dealerRef } from "@/lib/site";
+import { estimateRollingCost, seatsOf, ROLLING_COST_UPDATED } from "@/lib/rolling-cost";
 
 
 // Dòng xe có landing riêng (giá lăn bánh, trả góp, lái thử) → link nội bộ từ trang chi tiết
@@ -124,7 +125,15 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
       : {}),
   };
 
-  const faqs = buildCarFaqs(car, site);
+  // Giá lăn bánh tạm tính từng phiên bản (TP.HCM) — trả lời truy vấn "giá lăn bánh <xe>"
+  const seatsN = seatsOf(car.specs.seats);
+  const priced = car.variants
+    .filter((v) => typeof v.priceValue === "number")
+    .map((v) => ({ ...v, rolling: estimateRollingCost(v.priceValue as number, seatsN) }))
+    .sort((a, b) => a.rolling.listPrice - b.rolling.listPrice);
+  const cheapest = priced[0]?.rolling;
+  const roundM = (n: number) => Math.round(n / 1_000_000) * 1_000_000;
+  const faqs = buildCarFaqs(car, site, cheapest ? roundM(cheapest.total) : undefined);
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -216,30 +225,82 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
             {/* Price table */}
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
               <h2 className="text-lg font-black text-[#05141F] mb-4">
-                Bảng giá {name} {new Date().getFullYear()}
+                Bảng giá & giá lăn bánh {name} {currentMonthLabel()}
                 <div className="w-10 h-0.5 bg-[#BB162B] mt-2" />
               </h2>
-              <div className="overflow-x-auto rounded-xl border border-gray-100">
-                <table className="w-full text-sm min-w-[320px]">
+              {/* Mobile: dạng thẻ (tên trên, giá + lăn bánh dưới) */}
+              <ul className="sm:hidden divide-y divide-gray-100 rounded-xl border border-gray-100">
+                {(priced.length ? priced : car.variants).map((v, i) => (
+                  <li key={i} className="px-4 py-3">
+                    <p className="font-semibold text-sm text-[#05141F]">{v.name}</p>
+                    <div className="flex justify-between gap-3 mt-1 text-sm">
+                      <span className="font-black text-[#BB162B]">{v.price}</span>
+                      <span className="text-gray-600">
+                        Lăn bánh{" "}
+                        <strong className="text-[#05141F]">
+                          {"rolling" in v ? `~${formatVnd(roundM((v as (typeof priced)[number]).rolling.total))}` : "liên hệ"}
+                        </strong>
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className="hidden sm:block overflow-x-auto rounded-xl border border-gray-100">
+                <table className="w-full text-sm min-w-[360px]">
                   <thead>
                     <tr className="bg-[#05141F] text-white">
                       <th className="text-left px-4 py-3 font-semibold">Phiên bản</th>
-                      <th className="text-right px-4 py-3 font-semibold">Giá xe</th>
+                      <th className="text-right px-4 py-3 font-semibold">Giá niêm yết</th>
+                      <th className="text-right px-4 py-3 font-semibold">Lăn bánh TP.HCM*</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {car.variants.map((v, i) => (
+                    {(priced.length ? priced : car.variants).map((v, i) => (
                       <tr key={i} className={`border-b border-gray-50 ${i % 2 === 0 ? "bg-white" : "bg-gray-50/50"}`}>
                         <td className="px-4 py-3 font-medium text-[#05141F]">{v.name}</td>
-                        <td className="px-4 py-3 text-right font-black text-[#BB162B]">{v.price}</td>
+                        <td className="px-4 py-3 text-right font-black text-[#BB162B] whitespace-nowrap">{v.price}</td>
+                        <td className="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                          {"rolling" in v ? `~${formatVnd(roundM((v as (typeof priced)[number]).rolling.total))}` : "Liên hệ"}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
               <p className="text-xs text-gray-400 mt-3">
-                * Giá trên là giá niêm yết, chưa bao gồm phụ kiện và ưu đãi. Liên hệ để nhận báo giá tốt nhất.
+                * Lăn bánh tạm tính tại TP.HCM, theo giá niêm yết, <strong>chưa trừ khuyến mãi</strong>, chưa gồm bảo hiểm vật chất &amp; phụ kiện
+                (cập nhật {ROLLING_COST_UPDATED}). Liên hệ để nhận báo giá lăn bánh đã trừ ưu đãi tháng này.
               </p>
+              {cheapest && (
+                <div className="mt-5 bg-gray-50 rounded-xl p-4 text-sm text-gray-700">
+                  <h3 className="font-black text-[#05141F] mb-2">Cách tính giá lăn bánh {priced[0].name}</h3>
+                  <ul className="space-y-1">
+                    {[
+                      ["Giá niêm yết", cheapest.listPrice],
+                      ["Lệ phí trước bạ 10%", cheapest.registrationTax],
+                      ["Phí biển số TP.HCM", cheapest.plateFee],
+                      ["Phí đường bộ 1 năm", cheapest.roadFee],
+                      ["Bảo hiểm TNDS bắt buộc", cheapest.insurance],
+                      ["Đăng kiểm (ước tính)", cheapest.inspection],
+                    ].map(([label, value]) => (
+                      <li key={label as string} className="flex justify-between gap-3">
+                        <span>{label}</span>
+                        <span className="font-semibold whitespace-nowrap">{formatVnd(value as number)}</span>
+                      </li>
+                    ))}
+                    <li className="flex justify-between gap-3 border-t border-gray-200 pt-2 mt-2 font-black text-[#05141F]">
+                      <span>Tổng tạm tính</span>
+                      <span className="whitespace-nowrap">~{formatVnd(roundM(cheapest.total))}</span>
+                    </li>
+                  </ul>
+                  <p className="text-xs text-gray-500 mt-3">
+                    Mua trả góp: vay tối đa khoảng 80% giá xe, phần còn lại + chi phí lăn bánh là số tiền cần chuẩn bị. Xem{" "}
+                    <Link href="/tin-tuc/chi-phi-lan-banh-xe-o-to-tai-tphcm" className="text-[#BB162B] underline">cách tính chi tiết</Link>
+                    {" "}và{" "}
+                    <Link href="/bang-gia-xe-kia" className="text-[#BB162B] underline">bảng giá tất cả xe Kia</Link>.
+                  </p>
+                </div>
+              )}
             </div>
 
             {/* Link sang landing giá lăn bánh / trả góp (nếu dòng xe có landing riêng) */}
