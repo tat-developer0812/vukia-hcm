@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, Phone, ChevronDown, Wrench } from "lucide-react";
-import type { Car } from "@/lib/data";
+import type { CarOption } from "@/lib/data";
 import Logo from "@/components/Logo";
 import { useModal } from "@/context/ModalContext";
 import { trackEvent } from "@/lib/analytics";
@@ -34,7 +34,7 @@ function DefaultTopBar() {
 );
 }
 
-export default function Header({ cars }: { cars: Car[] }) {
+export default function Header({ cars }: { cars: CarOption[] }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [carMenuOpen, setCarMenuOpen] = useState(false);

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Send, Phone } from "lucide-react";
-import type { Car } from "@/lib/data";
+import type { CarOption } from "@/lib/data";
 import Toast from "./Toast";
 import { trackEvent } from "@/lib/analytics";
 import { getVisitorId } from "@/lib/visitor";
@@ -10,7 +10,7 @@ import { useSeason } from "@/context/SeasonContext";
 import { useSite } from "@/context/SiteContext";
 
 interface QuoteFormProps {
-  cars: Car[];
+  cars: CarOption[];
   defaultCar?: string;
   compact?: boolean;
   page?: string;

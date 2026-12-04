@@ -1,7 +1,7 @@
 import { getSite } from "@/lib/site";
 import { Phone, MapPin, Mail, Clock } from "lucide-react";
 import QuoteForm from "@/components/QuoteForm";
-import { getCars } from "@/lib/data";
+import { getCars, toCarOptions } from "@/lib/data";
 
 export async function generateMetadata() {
   const site = await getSite();
@@ -105,7 +105,7 @@ export default async function ContactPage() {
         {/* Form */}
         <div>
           <h2 className="text-2xl font-black text-[#05141F] mb-6">Gửi yêu cầu tư vấn</h2>
-          <QuoteForm cars={cars} page="contact" />
+          <QuoteForm cars={toCarOptions(cars)} page="contact" />
         </div>
       </div>
     </div>

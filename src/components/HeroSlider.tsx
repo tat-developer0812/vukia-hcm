@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Phone } from "lucide-react";
-import type { Car } from "@/lib/data";
+import type { HeroCar } from "@/lib/data";
 import { useModal } from "@/context/ModalContext";
 import { trackEvent } from "@/lib/analytics";
 
@@ -14,7 +14,7 @@ const HERO_SLUGS = [
   { slug: "kia-sportage", tagline: "Phong cách táo bạo", badge: "SUV Cao cấp", bg: "from-[#1a1000] to-[#3d2800]" },
 ];
 
-export default function HeroSlider({ cars }: { cars: Car[] }) {
+export default function HeroSlider({ cars }: { cars: HeroCar[] }) {
   const [current, setCurrent] = useState(0);
   const { openModal } = useModal();
 

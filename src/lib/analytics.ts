@@ -1,5 +1,4 @@
 import { track } from "@vercel/analytics";
-import { sendGAEvent } from "@next/third-parties/google";
 import { getVisitorId } from "./visitor";
 import { currentAdParams } from "./attribution";
 
@@ -17,8 +16,10 @@ export const trackEvent = (
   track(name, props);
 
   // 2) Google Analytics 4 (chỉ gửi khi đã cấu hình NEXT_PUBLIC_GA_ID)
-  if (process.env.NEXT_PUBLIC_GA_ID) {
-    sendGAEvent("event", name, props ?? {});
+  // gtag() là hàng đợi tạo sẵn ở layout → gọi được cả trước khi gtag.js tải xong (tải trễ)
+  if (process.env.NEXT_PUBLIC_GA_ID && typeof window !== "undefined") {
+    const w = window as Window & { gtag?: (...args: unknown[]) => void };
+    w.gtag?.("event", name, props ?? {});
   }
 
   // 3) DB riêng — nối hành trình với visitor_id (gửi nền, không chặn UI)

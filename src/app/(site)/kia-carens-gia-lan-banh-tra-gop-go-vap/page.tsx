@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Phone, CheckCircle, Users, ShieldCheck, Wallet, ChevronRight } from "lucide-react";
 import QuoteForm from "@/components/QuoteForm";
-import { getCars, cleanCarName, parseVndPrice } from "@/lib/data";
+import { getCars, cleanCarName, parseVndPrice, toCarOptions } from "@/lib/data";
 import type { Metadata } from "next";
 
 const PAGE_URL = "https://www.kiagovaphcm.com/kia-carens-gia-lan-banh-tra-gop-go-vap";
@@ -450,7 +450,7 @@ export default async function CarensLandingPage() {
             <aside className="lg:col-span-1">
               <div className="sticky top-[94px]" id="dat-lich">
                 <QuoteForm
-                  cars={cars}
+                  cars={toCarOptions(cars)}
                   defaultCar={carensSlug}
                   page="article_carens"
                   title="Nhận báo giá lăn bánh Carens"

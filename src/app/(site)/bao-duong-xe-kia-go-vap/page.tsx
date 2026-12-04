@@ -2,7 +2,7 @@ import { getSite } from "@/lib/site";
 import { CheckCircle, Phone, Clock, Wrench, Shield, Star } from "lucide-react";
 import Link from "next/link";
 import QuoteForm from "@/components/QuoteForm";
-import { getCars } from "@/lib/data";
+import { getCars, toCarOptions } from "@/lib/data";
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -284,7 +284,7 @@ export default async function MaintenancePage() {
             <div id="dat-lich">
               <h2 className="text-2xl font-black text-[#05141F] mb-6">Đặt lịch bảo dưỡng online</h2>
               <QuoteForm
-                cars={cars}
+                cars={toCarOptions(cars)}
                 page="maintenance"
                 title="Đặt lịch bảo dưỡng"
                 submitLabel="Đặt lịch ngay"

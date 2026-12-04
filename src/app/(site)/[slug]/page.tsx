@@ -5,7 +5,7 @@ import { CheckCircle, ChevronRight, ArrowLeft, Wrench } from "lucide-react";
 import QuoteForm from "@/components/QuoteForm";
 import QuoteButton from "@/components/QuoteButton";
 import CarDetailTracker from "@/components/CarDetailTracker";
-import { getCars, getPromotions, cleanCarName, parseVndPrice, currentMonthLabel, buildCarFaqs, formatPriceShort } from "@/lib/data";
+import { getCars, getPromotions, cleanCarName, parseVndPrice, currentMonthLabel, buildCarFaqs, formatPriceShort, toCarOptions } from "@/lib/data";
 import { getActiveCampaign, SEASON_STYLE, formatVnDate } from "@/lib/season";
 import { getPostsForCar } from "@/lib/posts";
 import { getSite, dealerRef } from "@/lib/site";
@@ -344,7 +344,7 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
           {/* Sidebar */}
           <div className="lg:col-span-1 space-y-6">
             <div className="sticky top-[94px]">
-              <QuoteForm cars={cars} defaultCar={car.slug} page="car_detail" />
+              <QuoteForm cars={toCarOptions(cars)} defaultCar={car.slug} page="car_detail" />
 
               <div className="mt-6 bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
                 <h3 className="font-black text-[#05141F] mb-4 text-sm">Xe khác bạn có thể thích</h3>

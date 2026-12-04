@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import QuoteForm from "@/components/QuoteForm";
 import SeasonPromo from "@/components/season/SeasonPromo";
 import SeasonDecor from "@/components/season/SeasonDecor";
-import { getCars, getPromotions, cleanCarName, parseVndPrice, currentMonthLabel } from "@/lib/data";
+import { getCars, getPromotions, cleanCarName, parseVndPrice, currentMonthLabel, toCarOptions } from "@/lib/data";
 import { getActiveCampaign, formatVnDate, type SeasonCampaign } from "@/lib/season";
 
 // URL cố định dùng lại mọi mùa (tích lũy uy tín SEO) — chỉ đổi title/nội dung theo chiến dịch.
@@ -215,7 +215,7 @@ export default async function PromotionPage() {
 
           <aside className="lg:col-span-1">
             <div className="sticky top-[94px] space-y-4" id="bao-gia">
-              <QuoteForm cars={cars} page="promo_landing" />
+              <QuoteForm cars={toCarOptions(cars)} page="promo_landing" />
               <a
                 href={site.telHref}
                 className="flex items-center justify-center gap-2 bg-[#05141F] text-white rounded-xl py-3 text-sm font-bold"

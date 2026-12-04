@@ -3,10 +3,10 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { useModal } from "@/context/ModalContext";
-import type { Car } from "@/lib/data";
+import type { CarOption } from "@/lib/data";
 import QuoteForm from "./QuoteForm";
 
-export default function QuoteModal({ cars }: { cars: Car[] }) {
+export default function QuoteModal({ cars }: { cars: CarOption[] }) {
   const { isOpen, defaultCar, closeModal } = useModal();
   const pathname = usePathname();
   // Ghi rõ form mở từ trang nào (trước đây thiếu => lead bị ghi "unknown")

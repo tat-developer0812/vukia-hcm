@@ -5,7 +5,7 @@ import { ChevronRight, Clock } from "lucide-react";
 import type { Metadata } from "next";
 import QuoteForm from "@/components/QuoteForm";
 import PostBody from "@/components/post/PostBody";
-import { getCars, cleanCarName } from "@/lib/data";
+import { getCars, cleanCarName, toCarOptions } from "@/lib/data";
 import { getPost, getPosts, CATEGORY_LABEL, formatDateVi, headingId, readingMinutes } from "@/lib/posts";
 
 const SITE = "https://www.kiagovaphcm.com";
@@ -166,7 +166,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <aside className="lg:col-span-1 space-y-6">
             <div className="lg:sticky lg:top-[94px] space-y-6">
               <QuoteForm
-                cars={cars}
+                cars={toCarOptions(cars)}
                 defaultCar={related[0]?.slug}
                 page={`post:${slug}`.slice(0, 50)}
                 title={related[0] ? `Báo giá ${cleanCarName(related[0].name)}` : undefined}

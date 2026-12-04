@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import QuoteForm from "@/components/QuoteForm";
-import { getCars, cleanCarName, parseVndPrice, currentMonthLabel } from "@/lib/data";
+import { getCars, cleanCarName, parseVndPrice, currentMonthLabel, toCarOptions } from "@/lib/data";
 import { estimateRollingCost, formatVnd, seatsOf, ROLLING_COST_UPDATED } from "@/lib/rolling-cost";
 
 const PAGE_URL = "https://www.kiagovaphcm.com/bang-gia-xe-kia";
@@ -159,7 +159,7 @@ export default async function PriceListPage() {
 
           <aside className="lg:col-span-1">
             <div className="lg:sticky lg:top-[94px]">
-              <QuoteForm cars={cars} page="price_list" title="Nhận báo giá lăn bánh đã trừ ưu đãi" />
+              <QuoteForm cars={toCarOptions(cars)} page="price_list" title="Nhận báo giá lăn bánh đã trừ ưu đãi" />
             </div>
           </aside>
         </div>

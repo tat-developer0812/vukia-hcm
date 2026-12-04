@@ -1,7 +1,7 @@
 import { getSite } from "@/lib/site";
 import { CreditCard, CheckCircle, Phone, FileText } from "lucide-react";
 import QuoteForm from "@/components/QuoteForm";
-import { getCars } from "@/lib/data";
+import { getCars, toCarOptions } from "@/lib/data";
 
 export const metadata = {
   title: "Thủ tục trả góp xe KIA – Lãi suất thấp | KIA HCM",
@@ -100,7 +100,7 @@ export default async function FinancingPage() {
           {/* Form */}
           <div>
             <h2 className="text-2xl font-black text-[#05141F] mb-6">Tư vấn trả góp miễn phí</h2>
-            <QuoteForm cars={cars} page="financing" />
+            <QuoteForm cars={toCarOptions(cars)} page="financing" />
           </div>
         </div>
       </div>

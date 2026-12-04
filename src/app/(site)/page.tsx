@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Phone, MapPin, CheckCircle, Star, ArrowRight, Shield, Wrench, CreditCard } from "lucide-react";
 import HeroSlider from "@/components/HeroSlider";
 import QuoteForm from "@/components/QuoteForm";
-import { getCars, getPromotions, currentMonthLabel } from "@/lib/data";
+import { getCars, getPromotions, currentMonthLabel, toCarOptions, toHeroCars } from "@/lib/data";
 import { getActiveCampaign } from "@/lib/season";
 import SeasonPromo from "@/components/season/SeasonPromo";
 
@@ -61,7 +61,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 className="sr-only">Showroom Ô Tô KIA Gò Vấp – Đại Lý KIA Chính Hãng Tại TP HCM</h1>
-      <HeroSlider cars={cars} />
+      <HeroSlider cars={toHeroCars(cars)} />
 
       {/* Quick CTA bar */}
       <div className="bg-[#BB162B] text-white">
@@ -243,7 +243,7 @@ export default async function HomePage() {
           <div>
             <span className="text-[#BB162B] text-xs font-bold uppercase tracking-wider">Liên hệ ngay</span>
             <h2 className="text-3xl font-black text-[#05141F] mt-2 mb-6">Tư Vấn & Báo Giá</h2>
-            <QuoteForm cars={cars} page="homepage" />
+            <QuoteForm cars={toCarOptions(cars)} page="homepage" />
           </div>
           <div>
             <span className="text-[#BB162B] text-xs font-bold uppercase tracking-wider">Showroom KIA Gò Vấp</span>

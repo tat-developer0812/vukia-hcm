@@ -166,6 +166,16 @@ export function formatVnd(n: number): string {
   return `${n.toLocaleString("vi-VN")} đ`;
 }
 
+/** Dữ liệu xe tối thiểu cho thành phần chạy trên trình duyệt (menu, form) — tránh nhúng cả danh sách xe vào HTML. */
+export type CarOption = Pick<Car, "slug" | "name" | "shortName" | "startPrice">;
+export const toCarOptions = (cars: Car[]): CarOption[] =>
+  cars.map(({ slug, name, shortName, startPrice }) => ({ slug, name, shortName, startPrice }));
+
+/** Dữ liệu cho banner trang chủ. */
+export type HeroCar = Pick<Car, "slug" | "name" | "description" | "startPrice" | "downPayment" | "heroImage">;
+export const toHeroCars = (cars: Car[]): HeroCar[] =>
+  cars.map(({ slug, name, description, startPrice, downPayment, heroImage }) => ({ slug, name, description, startPrice, downPayment, heroImage }));
+
 export async function getCars(): Promise<Car[]> {
   const cars = await client.fetch<RawCar[]>(CARS_QUERY, {}, CARS_OPTS);
   return (cars ?? []).map((c) => {

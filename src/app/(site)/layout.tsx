@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import QuoteModal from "@/components/QuoteModal";
 import { ModalProvider } from "@/context/ModalContext";
-import { getCars } from "@/lib/data";
+import { getCars, toCarOptions } from "@/lib/data";
 import { getSite, SITE_URL, type Site } from "@/lib/site";
 import { SiteProvider } from "@/context/SiteContext";
 import FloatingContact from "@/components/FloatingContact";
@@ -122,13 +122,13 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         >
           Bỏ qua nội dung chính
         </a>
-        <Header cars={cars} />
+        <Header cars={toCarOptions(cars)} />
         <main id="main-content" className="pt-[90px]">{children}</main>
         <Footer />
 
         <FloatingContact />
 
-        <QuoteModal cars={cars} />
+        <QuoteModal cars={toCarOptions(cars)} />
       </ModalProvider>
       </SeasonProvider>
       </SiteProvider>

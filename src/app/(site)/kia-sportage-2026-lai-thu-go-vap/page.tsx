@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Phone, CheckCircle, Mountain, ShieldCheck, Gauge, ChevronRight } from "lucide-react";
 import QuoteForm from "@/components/QuoteForm";
-import { getCars, cleanCarName, parseVndPrice } from "@/lib/data";
+import { getCars, cleanCarName, parseVndPrice, toCarOptions } from "@/lib/data";
 import type { Metadata } from "next";
 
 const PAGE_URL = "https://www.kiagovaphcm.com/kia-sportage-2026-lai-thu-go-vap";
@@ -462,7 +462,7 @@ export default async function SportageArticlePage() {
             <aside className="lg:col-span-1">
               <div className="sticky top-[94px]" id="dat-lich">
                 <QuoteForm
-                  cars={cars}
+                  cars={toCarOptions(cars)}
                   defaultCar={sportageSlug}
                   page="article_sportage"
                   title="Đặt lịch lái thử Sportage"

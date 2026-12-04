@@ -1,7 +1,7 @@
 import { getSite } from "@/lib/site";
 import { CheckCircle, Car, Phone } from "lucide-react";
 import QuoteForm from "@/components/QuoteForm";
-import { getCars } from "@/lib/data";
+import { getCars, toCarOptions } from "@/lib/data";
 
 export const metadata = {
   title: "Đăng ký lái thử xe KIA – Miễn phí tại TP.HCM",
@@ -60,7 +60,7 @@ export default async function TestDrivePage() {
         {/* Form */}
         <div>
           <h2 className="text-2xl font-black text-[#05141F] mb-6">Đăng ký ngay</h2>
-          <QuoteForm cars={cars} page="test_drive" />
+          <QuoteForm cars={toCarOptions(cars)} page="test_drive" />
         </div>
       </div>
     </div>
