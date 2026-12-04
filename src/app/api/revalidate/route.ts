@@ -41,6 +41,10 @@ export async function POST(req: NextRequest) {
     revalidateTag("promotions", { expire: 0 });
     revalidatePath("/");
     pathsToPrewarm.push("/");
+  } else if (type === "seasonalCampaign") {
+    revalidateTag("season", { expire: 0 });
+    revalidatePath("/", "layout");
+    pathsToPrewarm.push("/", "/khuyen-mai-xe-kia-go-vap");
   } else if (type === "contact") {
     revalidateTag("contact", { expire: 0 });
     revalidatePath("/", "layout");

@@ -4,6 +4,8 @@ import { Phone, MapPin, CheckCircle, Star, ArrowRight, Shield, Wrench, CreditCar
 import HeroSlider from "@/components/HeroSlider";
 import QuoteForm from "@/components/QuoteForm";
 import { getCars, getPromotions, getContact, currentMonthLabel } from "@/lib/data";
+import { getActiveCampaign } from "@/lib/season";
+import SeasonPromo from "@/components/season/SeasonPromo";
 
 const HOME_URL = "https://www.kiagovaphcm.com";
 
@@ -47,7 +49,12 @@ const faqJsonLd = {
 };
 
 export default async function HomePage() {
-  const [cars, promotions, contact] = await Promise.all([getCars(), getPromotions(), getContact()]);
+  const [cars, promotions, contact, campaign] = await Promise.all([
+    getCars(),
+    getPromotions(),
+    getContact(),
+    getActiveCampaign(),
+  ]);
 
   return (
     <>
@@ -79,23 +86,27 @@ export default async function HomePage() {
         </div>
       </div>
 
-      {/* Promotions */}
-      <section className="bg-gradient-to-r from-[#05141F] to-[#0d2137] py-12 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-8">
-            <span className="text-[#BB162B] text-xs font-bold uppercase tracking-wider">Ưu đãi {currentMonthLabel()}</span>
-            <h2 className="text-2xl md:text-3xl font-black text-white mt-1">Khuyến mãi khi mua xe KIA</h2>
+      {/* Promotions: khối chiến dịch theo mùa nếu đang có, không thì danh sách khuyến mãi chung */}
+      {campaign ? (
+        <SeasonPromo campaign={campaign} />
+      ) : (
+        <section className="bg-gradient-to-r from-[#05141F] to-[#0d2137] py-12 px-4">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-8">
+              <span className="text-[#BB162B] text-xs font-bold uppercase tracking-wider">Ưu đãi {currentMonthLabel()}</span>
+              <h2 className="text-2xl md:text-3xl font-black text-white mt-1">Khuyến mãi khi mua xe KIA</h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {promotions.map((promo, i) => (
+                <div key={i} className="flex items-start gap-3 bg-white/5 rounded-xl p-4 border border-white/10">
+                  <CheckCircle size={20} className="text-[#BB162B] shrink-0 mt-0.5" />
+                  <span className="text-white text-sm font-medium">{promo}</span>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {promotions.map((promo, i) => (
-              <div key={i} className="flex items-start gap-3 bg-white/5 rounded-xl p-4 border border-white/10">
-                <CheckCircle size={20} className="text-[#BB162B] shrink-0 mt-0.5" />
-                <span className="text-white text-sm font-medium">{promo}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Cars grid */}
       <section className="py-16 px-4 bg-gray-50">

@@ -9,6 +9,13 @@ export const structure: StructureResolver = (S) =>
         .child(S.documentTypeList("car").title("Danh sách xe")),
       S.divider(),
       S.listItem()
+        .title("Chiến dịch theo mùa (Cuối năm / Tết)")
+        .child(
+          S.documentTypeList("seasonalCampaign")
+            .title("Chiến dịch theo mùa")
+            .defaultOrdering([{ field: "startDate", direction: "asc" }])
+        ),
+      S.listItem()
         .title("Khuyến mãi")
         .child(
           S.editor()

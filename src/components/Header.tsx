@@ -6,6 +6,29 @@ import type { Car } from "@/lib/data";
 import Logo from "@/components/Logo";
 import { useModal } from "@/context/ModalContext";
 import { trackEvent } from "@/lib/analytics";
+import SeasonBar from "@/components/season/SeasonBar";
+
+const DEFAULT_TOP_BAR = (
+  <div className="bg-[#05141F] text-white text-sm py-1.5 px-4">
+    <div className="max-w-7xl mx-auto flex items-center justify-between">
+      <span className="hidden md:block text-xs tracking-wide">
+        ĐẠI LÝ KIA CHÍNH HÃNG TẠI TP.HỒ CHÍ MINH
+      </span>
+      <div className="flex items-center gap-4 text-xs w-full md:w-auto justify-center md:justify-end">
+        <a
+          href="tel:0931456204"
+          onClick={() => trackEvent("phone_click", { location: "header" })}
+          className="flex items-center gap-1.5 hover:text-[#BB162B] transition-colors"
+        >
+          <Phone size={13} />
+          <span className="font-semibold">0931.456.204</span>
+        </a>
+        <span className="text-gray-400">|</span>
+        <span className="text-gray-300 hidden sm:block">7:30 – 21:00 · Thứ 2 – CN</span>
+      </div>
+    </div>
+  </div>
+);
 
 export default function Header({ cars }: { cars: Car[] }) {
   const [open, setOpen] = useState(false);
@@ -25,26 +48,8 @@ export default function Header({ cars }: { cars: Car[] }) {
         scrolled ? "shadow-lg" : "shadow-sm"
       }`}
     >
-      {/* Top bar */}
-      <div className="bg-[#05141F] text-white text-sm py-1.5 px-4">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <span className="hidden md:block text-xs tracking-wide">
-            ĐẠI LÝ KIA CHÍNH HÃNG TẠI TP.HỒ CHÍ MINH
-          </span>
-          <div className="flex items-center gap-4 text-xs w-full md:w-auto justify-center md:justify-end">
-            <a
-              href="tel:0931456204"
-              onClick={() => trackEvent("phone_click", { location: "header" })}
-              className="flex items-center gap-1.5 hover:text-[#BB162B] transition-colors"
-            >
-              <Phone size={13} />
-              <span className="font-semibold">0931.456.204</span>
-            </a>
-            <span className="text-gray-400">|</span>
-            <span className="text-gray-300 hidden sm:block">7:30 – 21:00 · Thứ 2 – CN</span>
-          </div>
-        </div>
-      </div>
+      {/* Top bar: thanh chiến dịch theo mùa nếu đang có, không thì thanh mặc định */}
+      <SeasonBar fallback={DEFAULT_TOP_BAR} />
 
       {/* Main nav */}
       <nav className="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
@@ -82,6 +87,9 @@ export default function Header({ cars }: { cars: Car[] }) {
             )}
           </div>
 
+          <Link href="/khuyen-mai-xe-kia-go-vap" className="text-[#BB162B] font-bold hover:opacity-80 transition-opacity py-2">
+            Khuyến mãi
+          </Link>
           <Link href="/dang-ky-lai-thu-xe-kia" className="hover:text-[#BB162B] transition-colors py-2">
             Đăng ký lái thử
           </Link>
@@ -136,6 +144,9 @@ export default function Header({ cars }: { cars: Car[] }) {
               ))}
             </div>
           </div>
+          <Link href="/khuyen-mai-xe-kia-go-vap" className="block py-3 border-b text-sm font-bold text-[#BB162B]" onClick={() => setOpen(false)}>
+            Khuyến mãi
+          </Link>
           <Link href="/dang-ky-lai-thu-xe-kia" className="block py-3 border-b text-sm" onClick={() => setOpen(false)}>
             Đăng ký lái thử
           </Link>

@@ -1,3 +1,5 @@
+import { getActiveCampaign } from "@/lib/season";
+import { SeasonProvider } from "@/context/SeasonContext";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -97,7 +99,7 @@ const websiteJsonLd = {
 };
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [cars, contact] = await Promise.all([getCars(), getContact()]);
+  const [cars, contact, campaign] = await Promise.all([getCars(), getContact(), getActiveCampaign()]);
 
   return (
     <>
@@ -110,6 +112,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
+      <SeasonProvider campaign={campaign}>
       <ModalProvider>
         <PageViewTracker />
         <a
@@ -126,6 +129,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
 
         <QuoteModal cars={cars} />
       </ModalProvider>
+      </SeasonProvider>
     </>
   );
 }

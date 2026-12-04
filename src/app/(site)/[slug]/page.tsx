@@ -6,6 +6,7 @@ import QuoteForm from "@/components/QuoteForm";
 import QuoteButton from "@/components/QuoteButton";
 import CarDetailTracker from "@/components/CarDetailTracker";
 import { getCars, getPromotions, cleanCarName, parseVndPrice, currentMonthLabel, buildCarFaqs } from "@/lib/data";
+import { getActiveCampaign, SEASON_STYLE, formatVnDate } from "@/lib/season";
 
 
 // Dòng xe có landing riêng (giá lăn bánh, trả góp, lái thử) → link nội bộ từ trang chi tiết
@@ -57,13 +58,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function CarPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [cars, promotions] = await Promise.all([getCars(), getPromotions()]);
+  const [cars, promotions, campaign] = await Promise.all([getCars(), getPromotions(), getActiveCampaign()]);
   const car = cars.find((c) => c.slug === slug);
   if (!car) notFound();
 
   const otherCars = cars.filter((c) => c.slug !== slug).slice(0, 4);
 
   const name = cleanCarName(car.name);
+  const carOffer = campaign?.carOffers.find((o) => o.carSlug === car.slug)?.text ?? null;
   const url = `https://www.kiagovaphcm.com/${slug}`;
 
   const breadcrumbJsonLd = {
@@ -264,13 +266,27 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
               <ChevronRight size={16} className="text-gray-400 group-hover:text-[#BB162B] transition-colors" />
             </Link>
 
-            {/* Promotions */}
-            <div className="bg-gradient-to-r from-[#05141F] to-[#1a3a5c] rounded-2xl p-6 text-white">
-              <h2 className="text-lg font-black mb-4">Khuyến mãi {currentMonthLabel()}</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {promotions.map((p, i) => (
+            {/* Promotions: ưu đãi theo mùa (có hạn) nếu đang có chiến dịch, không thì danh sách chung */}
+            <div
+              className={`bg-gradient-to-r ${
+                campaign ? SEASON_STYLE[campaign.theme].section : "from-[#05141F] to-[#1a3a5c]"
+              } rounded-2xl p-6 text-white`}
+            >
+              <h2 className="text-lg font-black mb-1">
+                {campaign ? campaign.title : `Khuyến mãi ${currentMonthLabel()}`}
+              </h2>
+              {campaign && (
+                <p className="text-xs text-white/70 mb-3">Áp dụng đến {formatVnDate(campaign.endDate)}</p>
+              )}
+              {carOffer && (
+                <p className={`${SEASON_STYLE[campaign!.theme].chip} text-sm font-black rounded-xl px-4 py-2.5 mb-4`}>
+                  🎁 {name}: {carOffer}
+                </p>
+              )}
+              <div className={`grid grid-cols-1 sm:grid-cols-2 gap-3 ${campaign ? "" : "mt-3"}`}>
+                {(campaign?.items.length ? campaign.items : promotions).map((p, i) => (
                   <div key={i} className="flex items-start gap-2">
-                    <CheckCircle size={16} className="text-[#BB162B] mt-0.5 shrink-0" />
+                    <CheckCircle size={16} className={`${campaign ? SEASON_STYLE[campaign.theme].accent : "text-[#BB162B]"} mt-0.5 shrink-0`} />
                     <span className="text-sm text-gray-200">{p}</span>
                   </div>
                 ))}

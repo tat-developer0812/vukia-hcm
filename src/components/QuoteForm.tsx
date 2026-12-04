@@ -6,6 +6,7 @@ import Toast from "./Toast";
 import { trackEvent } from "@/lib/analytics";
 import { getVisitorId } from "@/lib/visitor";
 import { getAttribution } from "@/lib/attribution";
+import { useSeason } from "@/context/SeasonContext";
 
 interface QuoteFormProps {
   cars: Car[];
@@ -26,6 +27,7 @@ export default function QuoteForm({
   submitLabel,
   onSuccess,
 }: QuoteFormProps) {
+  const campaign = useSeason();
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -66,14 +68,14 @@ export default function QuoteForm({
     <>
       {toast && (
         <Toast
-          message="Đã gửi thành công! Tư vấn viên Vũ sẽ liên hệ bạn sớm nhất."
+          message={campaign?.afterSubmitMessage || "Đã gửi thành công! Tư vấn viên Vũ sẽ liên hệ bạn sớm nhất."}
           onClose={() => setToast(false)}
         />
       )}
       <div className={compact ? "" : "bg-white rounded-2xl shadow-xl p-6 border border-gray-100"}>
         {!compact && (
           <div className="mb-6">
-            <h3 className="text-xl font-bold text-[#05141F]">{title ?? "Nhận báo giá ưu đãi"}</h3>
+            <h3 className="text-xl font-bold text-[#05141F]">{title ?? campaign?.formTitle ?? "Nhận báo giá ưu đãi"}</h3>
             <div className="w-10 h-0.5 bg-[#BB162B] mt-2" />
             <p className="text-sm text-gray-500 mt-2">
               Để lại thông tin, tư vấn viên sẽ liên hệ ngay!
