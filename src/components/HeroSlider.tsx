@@ -23,11 +23,22 @@ export default function HeroSlider({ cars }: { cars: Car[] }) {
     car: cars.find((c) => c.slug === s.slug) ?? cars[0],
   })).filter((s) => s.car);
 
+  // Chỉ tự chuyển slide sau khi khách tương tác (cuộn/chạm/rê chuột/bàn phím):
+  // - ảnh xe đầu tiên là ảnh chính khi tải trang (LCP) → Google đo tốc độ đúng, không bị ảnh slide 2 ở giây thứ 5
+  // - khách không bị nội dung tự đổi khi vừa vào trang; tôn trọng "giảm chuyển động"
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % slides.length);
-    }, 5000);
-    return () => clearInterval(timer);
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const events = ["scroll", "pointerdown", "pointermove", "keydown", "touchstart"] as const;
+    const start = () => {
+      events.forEach((e) => window.removeEventListener(e, start));
+      timer = setInterval(() => setCurrent((prev) => (prev + 1) % slides.length), 5000);
+    };
+    events.forEach((e) => window.addEventListener(e, start, { passive: true }));
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, start));
+      if (timer) clearInterval(timer);
+    };
   }, [slides.length]);
 
   const prev = () => setCurrent((current - 1 + slides.length) % slides.length);
@@ -52,7 +63,8 @@ export default function HeroSlider({ cars }: { cars: Car[] }) {
                 sizes="(min-width: 1024px) 512px, (min-width: 640px) 384px, 90vw"
                 className="object-contain drop-shadow-2xl"
                 quality={90}
-                priority
+                preload={current === 0}
+                loading={current === 0 ? "eager" : undefined}
               />
             </div>
           </div>

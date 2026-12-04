@@ -41,6 +41,15 @@ export async function POST(req: NextRequest) {
     revalidateTag("promotions", { expire: 0 });
     revalidatePath("/");
     pathsToPrewarm.push("/");
+  } else if (type === "post") {
+    revalidateTag("posts", { expire: 0 });
+    revalidatePath("/tin-tuc");
+    revalidatePath("/sitemap.xml");
+    pathsToPrewarm.push("/tin-tuc");
+    if (body.slug?.current) {
+      revalidatePath(`/tin-tuc/${body.slug.current}`);
+      pathsToPrewarm.push(`/tin-tuc/${body.slug.current}`);
+    }
   } else if (type === "seasonalCampaign") {
     revalidateTag("season", { expire: 0 });
     revalidatePath("/", "layout");

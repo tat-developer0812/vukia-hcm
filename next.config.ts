@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
       r("/kia-new-seltos-moi-nhat.html", "/new-kia-seltos"),
       r("/kia-seltos-2.html", "/new-kia-seltos"),
       r("/kia-cerato", "/kia-k3"),
-      r("/bang-gia-xe", "/"),
+      r("/bang-gia-xe", "/bang-gia-xe-kia"),
       r("/ho-tro-mua-xe", "/thu-tuc-tra-gop-xe-kia"),
       r("/tu-van-phu-kien", "/lien-he-kia-ho-chi-minh"),
       r("/sitemap_index.xml", "/sitemap.xml"),

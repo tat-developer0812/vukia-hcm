@@ -43,6 +43,8 @@ export default async function Footer() {
           <h3 className="font-bold text-sm uppercase tracking-wider mb-4 text-white">Dịch vụ</h3>
           <ul className="space-y-2">
             {[
+              { href: "/khuyen-mai-xe-kia-go-vap", label: "Khuyến mãi xe Kia" },
+              { href: "/tin-tuc", label: "Tư vấn mua xe" },
               { href: "/dang-ky-lai-thu-xe-kia", label: "Đăng ký lái thử" },
               { href: "/bao-duong-xe-kia-go-vap", label: "Bảo dưỡng KIA Gò Vấp" },
               { href: "/thu-tuc-tra-gop-xe-kia", label: "Thủ tục trả góp" },

@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { getCars } from "@/lib/data";
+import { getPosts } from "@/lib/posts";
 
 const baseUrl = "https://www.kiagovaphcm.com";
 
@@ -17,7 +18,13 @@ const STATIC_LAST_MODIFIED = {
 } as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const cars = await getCars();
+  const [cars, posts] = await Promise.all([getCars(), getPosts()]);
+  const postPages: MetadataRoute.Sitemap = posts.map((p) => ({
+    url: `${baseUrl}/tin-tuc/${p.slug}`,
+    lastModified: new Date(p.updatedAt),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
   const carPages: MetadataRoute.Sitemap = cars.map((car) => ({
     url: `${baseUrl}/${car.slug}`,
     lastModified: new Date(car.updatedAt),
@@ -32,10 +39,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/dang-ky-lai-thu-xe-kia`, lastModified: new Date(STATIC_LAST_MODIFIED.laithu), changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/thu-tuc-tra-gop-xe-kia`, lastModified: new Date(STATIC_LAST_MODIFIED.tragop), changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/kia-sportage-2026-lai-thu-go-vap`, lastModified: new Date(STATIC_LAST_MODIFIED.sportageArticle), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/bang-gia-xe-kia`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/khuyen-mai-xe-kia-go-vap`, lastModified: new Date(STATIC_LAST_MODIFIED.khuyenmai), changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/kia-carens-gia-lan-banh-tra-gop-go-vap`, lastModified: new Date(STATIC_LAST_MODIFIED.carensArticle), changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/kia-carnival-2026-lai-thu-go-vap`, lastModified: new Date(STATIC_LAST_MODIFIED.carnivalArticle), changeFrequency: "monthly", priority: 0.5 },
     { url: `${baseUrl}/lien-he-kia-ho-chi-minh`, lastModified: new Date(STATIC_LAST_MODIFIED.lienhe), changeFrequency: "monthly", priority: 0.6 },
     ...carPages,
+    ...(posts.length
+      ? [{ url: `${baseUrl}/tin-tuc`, lastModified: new Date(posts[0].updatedAt), changeFrequency: "weekly" as const, priority: 0.8 }]
+      : []),
+    ...postPages,
   ];
 }

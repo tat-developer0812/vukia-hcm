@@ -42,6 +42,7 @@ export async function sendLeadNotification(lead: LeadEmailData): Promise<void> {
     article_carnival: "Landing Carnival",
     article_carens: "Landing Carens",
     promo_landing: "Trang khuyến mãi",
+    price_list: "Bảng giá xe",
   };
   const pageText = pageLabel[lead.page ?? ""] ?? lead.page ?? "—";
   const touch = lead.source?.last ?? lead.source?.first;

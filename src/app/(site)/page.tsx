@@ -77,6 +77,9 @@ export default async function HomePage() {
           <Link href="/kia-carens-gia-lan-banh-tra-gop-go-vap" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <Star size={15} /> Kia Carens 7 chỗ – Giá lăn bánh
           </Link>
+          <Link href="/bang-gia-xe-kia" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+            <Star size={15} /> Bảng giá xe Kia
+          </Link>
           <Link href="/dang-ky-lai-thu-xe-kia" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <Star size={15} /> Đăng ký lái thử miễn phí
           </Link>

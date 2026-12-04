@@ -58,10 +58,7 @@ export default function Header({ cars }: { cars: Car[] }) {
         </Link>
 
         {/* Desktop menu */}
-        <div className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#05141F]">
-          <Link href="/" className="hover:text-[#BB162B] transition-colors py-2">
-            Trang chủ
-          </Link>
+        <div className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-[#05141F] whitespace-nowrap">
 
           <div
             className="relative"
@@ -90,11 +87,14 @@ export default function Header({ cars }: { cars: Car[] }) {
           <Link href="/khuyen-mai-xe-kia-go-vap" className="text-[#BB162B] font-bold hover:opacity-80 transition-opacity py-2">
             Khuyến mãi
           </Link>
-          <Link href="/dang-ky-lai-thu-xe-kia" className="hover:text-[#BB162B] transition-colors py-2">
-            Đăng ký lái thử
-          </Link>
           <Link href="/thu-tuc-tra-gop-xe-kia" className="hover:text-[#BB162B] transition-colors py-2">
             Trả góp
+          </Link>
+          <Link href="/bang-gia-xe-kia" className="hover:text-[#BB162B] transition-colors py-2">
+            Bảng giá
+          </Link>
+          <Link href="/tin-tuc" className="hover:text-[#BB162B] transition-colors py-2">
+            Tư vấn
           </Link>
           <Link href="/bao-duong-xe-kia-go-vap" className="flex items-center gap-1 hover:text-[#BB162B] transition-colors py-2">
             <Wrench size={13} /> Bảo dưỡng
@@ -107,7 +107,7 @@ export default function Header({ cars }: { cars: Car[] }) {
         <div className="hidden lg:flex items-center gap-3">
           <button
             onClick={() => openModal(undefined, "header")}
-            className="flex items-center gap-2 bg-[#BB162B] text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-[#9a1022] transition-colors"
+            className="flex items-center gap-2 whitespace-nowrap bg-[#BB162B] text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-[#9a1022] transition-colors"
           >
             <Phone size={14} />
             Báo giá ngay
@@ -152,6 +152,12 @@ export default function Header({ cars }: { cars: Car[] }) {
           </Link>
           <Link href="/thu-tuc-tra-gop-xe-kia" className="block py-3 border-b text-sm" onClick={() => setOpen(false)}>
             Trả góp
+          </Link>
+          <Link href="/bang-gia-xe-kia" className="block py-3 border-b text-sm" onClick={() => setOpen(false)}>
+            Bảng giá xe Kia
+          </Link>
+          <Link href="/tin-tuc" className="block py-3 border-b text-sm" onClick={() => setOpen(false)}>
+            Tư vấn mua xe
           </Link>
           <Link href="/bao-duong-xe-kia-go-vap" className="block py-3 border-b text-sm" onClick={() => setOpen(false)}>
             Bảo dưỡng KIA Gò Vấp

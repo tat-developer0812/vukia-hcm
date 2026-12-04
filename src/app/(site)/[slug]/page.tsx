@@ -7,6 +7,7 @@ import QuoteButton from "@/components/QuoteButton";
 import CarDetailTracker from "@/components/CarDetailTracker";
 import { getCars, getPromotions, cleanCarName, parseVndPrice, currentMonthLabel, buildCarFaqs } from "@/lib/data";
 import { getActiveCampaign, SEASON_STYLE, formatVnDate } from "@/lib/season";
+import { getPostsForCar } from "@/lib/posts";
 
 
 // Dòng xe có landing riêng (giá lăn bánh, trả góp, lái thử) → link nội bộ từ trang chi tiết
@@ -58,7 +59,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function CarPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [cars, promotions, campaign] = await Promise.all([getCars(), getPromotions(), getActiveCampaign()]);
+  const [cars, promotions, campaign, carPosts] = await Promise.all([
+    getCars(),
+    getPromotions(),
+    getActiveCampaign(),
+    getPostsForCar(slug),
+  ]);
   const car = cars.find((c) => c.slug === slug);
   if (!car) notFound();
 
@@ -162,7 +168,7 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
                     sizes="(min-width: 1024px) 50vw, (min-width: 768px) 50vw, 100vw"
                     className="object-contain drop-shadow-2xl"
                     quality={90}
-                    priority
+                    preload
                   />
                 </div>
                 <div className="md:order-1">
@@ -292,6 +298,23 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
                 ))}
               </div>
             </div>
+
+            {/* Bài tư vấn liên quan: link nội bộ cho SEO + giữ khách lâu hơn */}
+            {carPosts.length > 0 && (
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <h2 className="text-lg font-black text-[#05141F] mb-3">Tư vấn về {name}</h2>
+                <ul className="space-y-2">
+                  {carPosts.map((p) => (
+                    <li key={p.slug}>
+                      <Link href={`/tin-tuc/${p.slug}`} className="flex items-start gap-2 text-sm text-gray-700 hover:text-[#BB162B]">
+                        <ChevronRight size={16} className="text-[#BB162B] shrink-0 mt-0.5" />
+                        <span>{p.title}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* FAQ */}
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">

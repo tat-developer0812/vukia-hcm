@@ -7,6 +7,9 @@ export const structure: StructureResolver = (S) =>
       S.listItem()
         .title("Xe")
         .child(S.documentTypeList("car").title("Danh sách xe")),
+      S.listItem()
+        .title("Bài viết tư vấn")
+        .child(S.documentTypeList("post").title("Bài viết").defaultOrdering([{ field: "publishedAt", direction: "desc" }])),
       S.divider(),
       S.listItem()
         .title("Chiến dịch theo mùa (Cuối năm / Tết)")
