@@ -1,4 +1,4 @@
-import { getContact } from "@/lib/data";
+import { getSite } from "@/lib/site";
 
 export const metadata = {
   title: "Chính Sách Bảo Mật – KIA Gò Vấp HCM",
@@ -7,7 +7,8 @@ export const metadata = {
 };
 
 export default async function PrivacyPolicyPage() {
-  const contact = await getContact();
+  const site = await getSite();
+  const contact = site;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -82,7 +83,7 @@ export default async function PrivacyPolicyPage() {
           <p>
             Quý khách có quyền yêu cầu xem, chỉnh sửa hoặc xóa thông tin cá nhân bằng cách liên hệ
             trực tiếp với chúng tôi qua hotline{" "}
-            <a href="tel:0931456204" className="text-[#BB162B] font-bold">
+            <a href={site.telHref} className="text-[#BB162B] font-bold">
               {contact.hotline}
             </a>{" "}
             hoặc email{" "}
@@ -101,7 +102,7 @@ export default async function PrivacyPolicyPage() {
             Địa chỉ: {contact.address}
             <br />
             Hotline:{" "}
-            <a href="tel:0931456204" className="text-[#BB162B] font-bold">
+            <a href={site.telHref} className="text-[#BB162B] font-bold">
               {contact.hotline}
             </a>
           </p>

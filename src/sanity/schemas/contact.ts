@@ -58,6 +58,42 @@ export const contact = defineType({
       description: "Hiện trên form báo giá",
     }),
     defineField({
+      name: "zalo",
+      title: "Số Zalo",
+      type: "string",
+      description: "Để trống = dùng số Hotline",
+    }),
+    defineField({
+      name: "streetAddress",
+      title: "Số nhà, đường",
+      type: "string",
+      description: "VD: 189 Nguyễn Oanh (dùng cho Google / bản đồ)",
+    }),
+    defineField({
+      name: "locality",
+      title: "Phường, Quận",
+      type: "string",
+      description: "VD: Phường 10, Quận Gò Vấp",
+    }),
+    defineField({
+      name: "hoursShort",
+      title: "Giờ làm việc (ngắn, thanh trên cùng)",
+      type: "string",
+      description: "VD: 7:30 – 21:00 · Thứ 2 – CN",
+    }),
+    defineField({
+      name: "openingHoursSchema",
+      title: "Giờ làm việc cho Google (kỹ thuật)",
+      type: "string",
+      description: "Định dạng schema.org, VD: Mo-Su 07:30-21:00",
+    }),
+    defineField({
+      name: "mapUrl",
+      title: "Link Google Maps (chỉ đường)",
+      type: "url",
+      description: "Link chia sẻ địa điểm, VD: https://maps.app.goo.gl/...",
+    }),
+    defineField({
       name: "mapEmbed",
       title: "Google Map Embed URL",
       type: "url",

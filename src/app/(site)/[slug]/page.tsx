@@ -8,6 +8,7 @@ import CarDetailTracker from "@/components/CarDetailTracker";
 import { getCars, getPromotions, cleanCarName, parseVndPrice, currentMonthLabel, buildCarFaqs } from "@/lib/data";
 import { getActiveCampaign, SEASON_STYLE, formatVnDate } from "@/lib/season";
 import { getPostsForCar } from "@/lib/posts";
+import { getSite, dealerRef } from "@/lib/site";
 
 
 // Dòng xe có landing riêng (giá lăn bánh, trả góp, lái thử) → link nội bộ từ trang chi tiết
@@ -23,7 +24,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const cars = await getCars();
+  const [cars, site] = await Promise.all([getCars(), getSite()]);
   const car = cars.find((c) => c.slug === slug);
   if (!car) return {};
   const name = cleanCarName(car.name);
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const low = prices.length ? Math.min(...prices) : parseVndPrice(car.startPrice);
   const fromText = low ? `${Math.round(low / 1_000_000)} triệu` : car.startPrice;
   const title = `Giá xe ${name} ${currentMonthLabel()} – Từ ${fromText}, Lăn Bánh & Trả Góp HCM`;
-  const description = `${car.description} Xem bảng giá lăn bánh, trả góp & đặt lịch lái thử tại KIA Gò Vấp – 189 Nguyễn Oanh. Hotline 0931.456.204.`;
+  const description = `${car.description} Xem bảng giá lăn bánh, trả góp & đặt lịch lái thử tại KIA Gò Vấp – ${site.streetAddress}. Hotline ${site.hotline}.`;
   return {
     title,
     description,
@@ -59,11 +60,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function CarPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [cars, promotions, campaign, carPosts] = await Promise.all([
+  const [cars, promotions, campaign, carPosts, site] = await Promise.all([
     getCars(),
     getPromotions(),
     getActiveCampaign(),
     getPostsForCar(slug),
+    getSite(),
   ]);
   const car = cars.find((c) => c.slug === slug);
   if (!car) notFound();
@@ -116,13 +118,13 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
             offerCount: car.variants.length || 1,
             availability: "https://schema.org/InStock",
             url,
-            seller: { "@type": "AutoDealer", name: "KIA Gò Vấp HCM" },
+            seller: dealerRef(site),
           },
         }
       : {}),
   };
 
-  const faqs = buildCarFaqs(car);
+  const faqs = buildCarFaqs(car, site);
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -267,7 +269,7 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
               </div>
               <div className="flex-1">
                 <p className="font-black text-sm text-[#05141F]">Bảo dưỡng {name} tại Gò Vấp</p>
-                <p className="text-xs text-gray-500 mt-0.5">Dịch vụ chính hãng · 189 Nguyễn Oanh</p>
+                <p className="text-xs text-gray-500 mt-0.5">Dịch vụ chính hãng · {site.streetAddress}</p>
               </div>
               <ChevronRight size={16} className="text-gray-400 group-hover:text-[#BB162B] transition-colors" />
             </Link>

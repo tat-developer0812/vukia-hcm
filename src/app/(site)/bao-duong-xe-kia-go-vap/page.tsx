@@ -1,80 +1,24 @@
+import { getSite } from "@/lib/site";
 import { CheckCircle, Phone, Clock, Wrench, Shield, Star } from "lucide-react";
 import Link from "next/link";
 import QuoteForm from "@/components/QuoteForm";
 import { getCars } from "@/lib/data";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Bảo Dưỡng Xe KIA Gò Vấp – Dịch Vụ Chính Hãng THACO | 0931.456.204",
-  description:
-    "Bảo dưỡng xe KIA tại Gò Vấp – dịch vụ chính hãng tại 189 Nguyễn Oanh. Kỹ thuật viên KIA chuyên nghiệp, phụ tùng chính hãng, báo giá minh bạch. Đặt lịch ngay: 0931.456.204",
-  alternates: { canonical: "https://www.kiagovaphcm.com/bao-duong-xe-kia-go-vap" },
-  openGraph: {
-    title: "Bảo Dưỡng Xe KIA Gò Vấp – Dịch Vụ Chính Hãng",
-    description: "Bảo dưỡng xe KIA tại 189 Nguyễn Oanh, Gò Vấp. Kỹ thuật viên chính hãng, phụ tùng KIA chính hãng.",
-    url: "https://www.kiagovaphcm.com/bao-duong-xe-kia-go-vap",
-  },
-};
-
-const serviceJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Bảo dưỡng xe KIA tại Gò Vấp",
-  provider: {
-    "@type": "AutoDealer",
-    "@id": "https://www.kiagovaphcm.com/#dealer",
-    name: "Showroom Ô Tô KIA Gò Vấp",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "189 Nguyễn Oanh",
-      addressLocality: "Phường 10, Quận Gò Vấp",
-      addressRegion: "TP HCM",
-      addressCountry: "VN",
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  return {
+    title: `Bảo Dưỡng Xe KIA Gò Vấp – Dịch Vụ Chính Hãng THACO | ${site.hotline}`,
+    description:
+      `Bảo dưỡng xe KIA tại Gò Vấp – dịch vụ chính hãng tại 189 Nguyễn Oanh. Kỹ thuật viên KIA chuyên nghiệp, phụ tùng chính hãng, báo giá minh bạch. Đặt lịch ngay: ${site.hotline}`,
+    alternates: { canonical: "https://www.kiagovaphcm.com/bao-duong-xe-kia-go-vap" },
+    openGraph: {
+      title: "Bảo Dưỡng Xe KIA Gò Vấp – Dịch Vụ Chính Hãng",
+      description: "Bảo dưỡng xe KIA tại 189 Nguyễn Oanh, Gò Vấp. Kỹ thuật viên chính hãng, phụ tùng KIA chính hãng.",
+      url: "https://www.kiagovaphcm.com/bao-duong-xe-kia-go-vap",
     },
-    telephone: "0931456204",
-  },
-  areaServed: ["Gò Vấp", "Bình Thạnh", "Tân Bình", "TP HCM"],
-  serviceType: "Bảo dưỡng xe ô tô",
-};
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Bảo dưỡng xe KIA định kỳ bao lâu một lần?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "KIA khuyến nghị bảo dưỡng định kỳ mỗi 5.000–10.000 km hoặc 6 tháng tùy điều kiện sử dụng. Bảo dưỡng lớn thực hiện tại 20.000 km và 40.000 km.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Chi phí bảo dưỡng xe KIA tại Gò Vấp là bao nhiêu?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Chi phí bảo dưỡng định kỳ tùy theo cấp bảo dưỡng và dòng xe. Gói bảo dưỡng cơ bản từ 500.000đ, gói đầy đủ từ 1.500.000đ. Liên hệ 0931.456.204 để nhận báo giá chi tiết.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Đặt lịch bảo dưỡng KIA Gò Vấp như thế nào?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Đặt lịch bảo dưỡng qua hotline 0931.456.204, Zalo hoặc điền form trực tuyến trên website. Showroom KIA Gò Vấp tại 189 Nguyễn Oanh mở cửa 7:30–21:00 tất cả các ngày.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Xe KIA còn bảo hành có cần bảo dưỡng tại đại lý không?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Để duy trì bảo hành chính hãng 5 năm/150.000km, xe KIA nên được bảo dưỡng tại đại lý ủy quyền KIA như showroom KIA Gò Vấp. Kỹ thuật viên được đào tạo bởi KIA Hàn Quốc, sử dụng phụ tùng chính hãng.",
-      },
-    },
-  ],
-};
+  };
+}
 
 const packages = [
   {
@@ -118,6 +62,65 @@ const steps = [
 ];
 
 export default async function MaintenancePage() {
+  const site = await getSite();
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Bảo dưỡng xe KIA tại Gò Vấp",
+    provider: {
+      "@type": "AutoDealer",
+      "@id": "https://www.kiagovaphcm.com/#dealer",
+      name: "Showroom Ô Tô KIA Gò Vấp",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: site.streetAddress,
+        addressLocality: site.locality,
+        addressRegion: "TP HCM",
+        addressCountry: "VN",
+      },
+      telephone: site.tel,
+    },
+    areaServed: ["Gò Vấp", "Bình Thạnh", "Tân Bình", "TP HCM"],
+    serviceType: "Bảo dưỡng xe ô tô",
+  };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Bảo dưỡng xe KIA định kỳ bao lâu một lần?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "KIA khuyến nghị bảo dưỡng định kỳ mỗi 5.000–10.000 km hoặc 6 tháng tùy điều kiện sử dụng. Bảo dưỡng lớn thực hiện tại 20.000 km và 40.000 km.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Chi phí bảo dưỡng xe KIA tại Gò Vấp là bao nhiêu?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Chi phí bảo dưỡng định kỳ tùy theo cấp bảo dưỡng và dòng xe. Gói bảo dưỡng cơ bản từ 500.000đ, gói đầy đủ từ 1.500.000đ. Liên hệ ${site.hotline} để nhận báo giá chi tiết.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Đặt lịch bảo dưỡng KIA Gò Vấp như thế nào?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Đặt lịch bảo dưỡng qua hotline ${site.hotline}, Zalo hoặc điền form trực tuyến trên website. Showroom KIA Gò Vấp tại 189 Nguyễn Oanh mở cửa 7:30–21:00 tất cả các ngày.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Xe KIA còn bảo hành có cần bảo dưỡng tại đại lý không?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Để duy trì bảo hành chính hãng 5 năm/150.000km, xe KIA nên được bảo dưỡng tại đại lý ủy quyền KIA như showroom KIA Gò Vấp. Kỹ thuật viên được đào tạo bởi KIA Hàn Quốc, sử dụng phụ tùng chính hãng.",
+        },
+      },
+    ],
+  };
   const cars = await getCars();
 
   return (
@@ -142,10 +145,10 @@ export default async function MaintenancePage() {
             </p>
             <div className="flex flex-wrap justify-center gap-3 mt-6">
               <a
-                href="tel:0931456204"
+                href={site.telHref}
                 className="flex items-center gap-2 bg-[#BB162B] hover:bg-[#9a1022] text-white px-6 py-3 rounded-full font-bold text-sm transition-colors"
               >
-                <Phone size={16} /> Đặt lịch: 0931.456.204
+                <Phone size={16} /> Đặt lịch: {site.hotline}
               </a>
               <a
                 href="#dat-lich"
@@ -210,7 +213,7 @@ export default async function MaintenancePage() {
                     ))}
                   </ul>
                   <a
-                    href="tel:0931456204"
+                    href={site.telHref}
                     className="mt-5 block text-center bg-[#05141F] hover:bg-[#BB162B] text-white text-xs font-bold py-2.5 rounded-xl transition-colors"
                   >
                     Đặt lịch ngay
@@ -266,8 +269,8 @@ export default async function MaintenancePage() {
               <div className="mt-8 bg-gradient-to-br from-[#05141F] to-[#0d2137] rounded-2xl p-6 text-white">
                 <h3 className="font-black text-lg mb-2">Địa chỉ bảo dưỡng KIA Gò Vấp</h3>
                 <p className="text-gray-300 text-sm mb-1">📍 189 Nguyễn Oanh, Phường 10, Quận Gò Vấp, TP HCM</p>
-                <p className="text-gray-300 text-sm mb-1">📞 <a href="tel:0931456204" className="hover:text-white font-semibold">0931.456.204</a></p>
-                <p className="text-gray-300 text-sm">🕒 Mở cửa 7:30 – 21:00, Thứ 2 – Chủ nhật</p>
+                <p className="text-gray-300 text-sm mb-1">📞 <a href={site.telHref} className="hover:text-white font-semibold">{site.hotline}</a></p>
+                <p className="text-gray-300 text-sm">🕒 Mở cửa {site.hoursShort}</p>
                 <Link
                   href="/lien-he-kia-ho-chi-minh"
                   className="mt-4 inline-block text-xs font-bold text-[#BB162B] border border-[#BB162B] px-4 py-1.5 rounded-full hover:bg-[#BB162B] hover:text-white transition-colors"

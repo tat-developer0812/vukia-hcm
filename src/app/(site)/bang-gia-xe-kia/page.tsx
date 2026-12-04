@@ -1,3 +1,4 @@
+import { getSite } from "@/lib/site";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight } from "lucide-react";
@@ -9,11 +10,12 @@ import { estimateRollingCost, formatVnd, seatsOf, ROLLING_COST_UPDATED } from "@
 const PAGE_URL = "https://www.kiagovaphcm.com/bang-gia-xe-kia";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
   const m = currentMonthLabel();
   const title = `Bảng Giá Xe Kia ${m.charAt(0).toUpperCase() + m.slice(1)} – Giá Lăn Bánh Tại TP.HCM`;
   return {
     title,
-    description: `Bảng giá niêm yết tất cả dòng xe Kia ${m} và giá lăn bánh tạm tính tại TP.HCM: Morning, Sonet, Seltos, Carens, K3, K5, Sportage, Sorento, Carnival. Báo giá kèm ưu đãi: 0931.456.204.`,
+    description: `Bảng giá niêm yết tất cả dòng xe Kia ${m} và giá lăn bánh tạm tính tại TP.HCM: Morning, Sonet, Seltos, Carens, K3, K5, Sportage, Sorento, Carnival. Báo giá kèm ưu đãi: ${site.hotline}.`,
     alternates: { canonical: PAGE_URL },
     openGraph: { title, url: PAGE_URL, type: "website" },
   };

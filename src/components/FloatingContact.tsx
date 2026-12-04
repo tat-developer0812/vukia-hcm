@@ -1,17 +1,14 @@
 "use client";
 import { Phone } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { useSite } from "@/context/SiteContext";
 
-interface Props {
-  hotline: string;
-}
-
-export default function FloatingContact({ hotline }: Props) {
-  const number = hotline.replace(/\./g, "");
+export default function FloatingContact() {
+  const { hotline, telHref, zaloUrl } = useSite();
   return (
     <div className="fixed bottom-6 right-4 sm:right-6 z-50 flex flex-col gap-3 items-end">
       <a
-        href={`https://zalo.me/${number}`}
+        href={zaloUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat Zalo"
@@ -24,7 +21,7 @@ export default function FloatingContact({ hotline }: Props) {
         <span className="hidden sm:block">Chat Zalo</span>
       </a>
       <a
-        href={`tel:${number}`}
+        href={telHref}
         aria-label={`Gọi ${hotline}`}
         onClick={() => trackEvent("phone_click", { location: "floating" })}
         className="flex items-center gap-2 bg-[#BB162B] text-white px-4 sm:px-5 py-3 rounded-full shadow-2xl hover:bg-[#9a1022] active:scale-95 transition-all font-semibold text-sm"

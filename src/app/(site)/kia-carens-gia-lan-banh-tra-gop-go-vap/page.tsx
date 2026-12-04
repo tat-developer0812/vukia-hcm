@@ -1,3 +1,4 @@
+import { getSite } from "@/lib/site";
 import Link from "next/link";
 import Image from "next/image";
 import { Phone, CheckCircle, Users, ShieldCheck, Wallet, ChevronRight } from "lucide-react";
@@ -6,57 +7,26 @@ import { getCars, cleanCarName, parseVndPrice } from "@/lib/data";
 import type { Metadata } from "next";
 
 const PAGE_URL = "https://www.kiagovaphcm.com/kia-carens-gia-lan-banh-tra-gop-go-vap";
-const HOTLINE_DISPLAY = "0931.456.204";
-const HOTLINE_TEL = "0931456204";
-const DEALER_ADDRESS = "189 Nguyễn Oanh, Phường 10, Quận Gò Vấp, TP HCM";
 const PUBLISHED = "2026-12-03";
 
-export const metadata: Metadata = {
-  title: "Kia Carens 7 Chỗ: Giá Lăn Bánh, Trả Góp & Lái Thử tại TP.HCM | Kia Gò Vấp",
-  description:
-    "Kia Carens – MPV 7 chỗ cho gia đình tại TP.HCM. Bảng giá các phiên bản, báo giá lăn bánh, trả góp tới 80% và lái thử miễn phí tại Kia Gò Vấp – 189 Nguyễn Oanh. Hotline 0931.456.204.",
-  keywords:
-    "kia carens, kia carens hcm, giá kia carens, kia carens giá lăn bánh, kia carens trả góp, kia carens 7 chỗ, mua kia carens tphcm, lái thử kia carens gò vấp",
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    title: "Kia Carens 7 Chỗ: Giá Lăn Bánh, Trả Góp & Lái Thử tại TP.HCM",
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  return {
+    title: "Kia Carens 7 Chỗ: Giá Lăn Bánh, Trả Góp & Lái Thử tại TP.HCM | Kia Gò Vấp",
     description:
-      "Kia Carens – MPV 7 chỗ cho gia đình. Bảng giá, báo giá lăn bánh, trả góp 80% & lái thử miễn phí tại Kia Gò Vấp.",
-    url: PAGE_URL,
-    type: "article",
-  },
-};
-
-const articleJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: "Kia Carens: MPV 7 Chỗ Cho Gia Đình TP.HCM – Giá Lăn Bánh & Trả Góp",
-  description:
-    "Bảng giá Kia Carens, cách tính lăn bánh, trả góp và đặt lịch lái thử miễn phí tại Kia Gò Vấp.",
-  inLanguage: "vi-VN",
-  datePublished: PUBLISHED,
-  dateModified: PUBLISHED,
-  mainEntityOfPage: PAGE_URL,
-  author: {
-    "@type": "Organization",
-    name: "Kia Gò Vấp",
-    url: "https://www.kiagovaphcm.com",
-  },
-  publisher: {
-    "@type": "AutoDealer",
-    "@id": "https://www.kiagovaphcm.com/#dealer",
-    name: "Showroom Ô Tô Kia Gò Vấp",
-    telephone: HOTLINE_TEL,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "189 Nguyễn Oanh",
-      addressLocality: "Phường 10, Quận Gò Vấp",
-      addressRegion: "TP HCM",
-      addressCountry: "VN",
+      `Kia Carens – MPV 7 chỗ cho gia đình tại TP.HCM. Bảng giá các phiên bản, báo giá lăn bánh, trả góp tới 80% và lái thử miễn phí tại Kia Gò Vấp – 189 Nguyễn Oanh. Hotline ${site.hotline}.`,
+    keywords:
+      "kia carens, kia carens hcm, giá kia carens, kia carens giá lăn bánh, kia carens trả góp, kia carens 7 chỗ, mua kia carens tphcm, lái thử kia carens gò vấp",
+    alternates: { canonical: PAGE_URL },
+    openGraph: {
+      title: "Kia Carens 7 Chỗ: Giá Lăn Bánh, Trả Góp & Lái Thử tại TP.HCM",
+      description:
+        "Kia Carens – MPV 7 chỗ cho gia đình. Bảng giá, báo giá lăn bánh, trả góp 80% & lái thử miễn phí tại Kia Gò Vấp.",
+      url: PAGE_URL,
+      type: "article",
     },
-  },
-  about: { "@type": "Car", name: "Kia Carens" },
-};
+  };
+}
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -64,45 +34,6 @@ const breadcrumbJsonLd = {
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Trang chủ", item: "https://www.kiagovaphcm.com/" },
     { "@type": "ListItem", position: 2, name: "Kia Carens", item: PAGE_URL },
-  ],
-};
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Kia Carens có mấy chỗ ngồi?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Kia Carens là mẫu MPV 7 chỗ, ba hàng ghế, phù hợp gia đình đông người hoặc chạy dịch vụ tại TP.HCM.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Giá lăn bánh Kia Carens tại TP.HCM gồm những khoản nào?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Giá lăn bánh = giá xe sau khuyến mãi + lệ phí trước bạ + phí biển số + phí đăng kiểm, bảo trì đường bộ và bảo hiểm trách nhiệm dân sự bắt buộc. Mỗi tháng mức ưu đãi khác nhau, liên hệ Kia Gò Vấp 0931.456.204 để nhận bảng lăn bánh chính xác theo phiên bản.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Mua Kia Carens trả góp cần trả trước bao nhiêu?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Kia Gò Vấp hỗ trợ vay tới 80% giá trị xe qua ngân hàng liên kết. Số tiền trả trước tùy phiên bản và chi phí lăn bánh; tư vấn viên sẽ tính bảng trả góp chi tiết theo thu nhập của bạn.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Lái thử Kia Carens tại Gò Vấp có mất phí không?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Không. Lái thử Kia Carens hoàn toàn miễn phí tại showroom 189 Nguyễn Oanh, Gò Vấp. Bạn chỉ cần mang giấy phép lái xe hạng B trở lên.",
-      },
-    },
   ],
 };
 
@@ -125,6 +56,75 @@ const reasons = [
 ];
 
 export default async function CarensLandingPage() {
+  const site = await getSite();
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "Kia Carens: MPV 7 Chỗ Cho Gia Đình TP.HCM – Giá Lăn Bánh & Trả Góp",
+    description:
+      "Bảng giá Kia Carens, cách tính lăn bánh, trả góp và đặt lịch lái thử miễn phí tại Kia Gò Vấp.",
+    inLanguage: "vi-VN",
+    datePublished: PUBLISHED,
+    dateModified: PUBLISHED,
+    mainEntityOfPage: PAGE_URL,
+    author: {
+      "@type": "Organization",
+      name: "Kia Gò Vấp",
+      url: "https://www.kiagovaphcm.com",
+    },
+    publisher: {
+      "@type": "AutoDealer",
+      "@id": "https://www.kiagovaphcm.com/#dealer",
+      name: "Showroom Ô Tô Kia Gò Vấp",
+      telephone: site.tel,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: site.streetAddress,
+        addressLocality: site.locality,
+        addressRegion: "TP HCM",
+        addressCountry: "VN",
+      },
+    },
+    about: { "@type": "Car", name: "Kia Carens" },
+  };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Kia Carens có mấy chỗ ngồi?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Kia Carens là mẫu MPV 7 chỗ, ba hàng ghế, phù hợp gia đình đông người hoặc chạy dịch vụ tại TP.HCM.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Giá lăn bánh Kia Carens tại TP.HCM gồm những khoản nào?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Giá lăn bánh = giá xe sau khuyến mãi + lệ phí trước bạ + phí biển số + phí đăng kiểm, bảo trì đường bộ và bảo hiểm trách nhiệm dân sự bắt buộc. Mỗi tháng mức ưu đãi khác nhau, liên hệ Kia Gò Vấp ${site.hotline} để nhận bảng lăn bánh chính xác theo phiên bản.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Mua Kia Carens trả góp cần trả trước bao nhiêu?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Kia Gò Vấp hỗ trợ vay tới 80% giá trị xe qua ngân hàng liên kết. Số tiền trả trước tùy phiên bản và chi phí lăn bánh; tư vấn viên sẽ tính bảng trả góp chi tiết theo thu nhập của bạn.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Lái thử Kia Carens tại Gò Vấp có mất phí không?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Không. Lái thử Kia Carens hoàn toàn miễn phí tại showroom 189 Nguyễn Oanh, Gò Vấp. Bạn chỉ cần mang giấy phép lái xe hạng B trở lên.",
+        },
+      },
+    ],
+  };
   const cars = await getCars();
   const carens = cars.find((c) => c.slug.includes("carens"));
   const carensSlug = carens?.slug ?? "kia-carens";
@@ -175,10 +175,10 @@ export default async function CarensLandingPage() {
             )}
             <div className="flex flex-wrap justify-center gap-3 mt-6">
               <a
-                href={`tel:${HOTLINE_TEL}`}
+                href={site.telHref}
                 className="flex items-center gap-2 bg-[#BB162B] hover:bg-[#9a1022] text-white px-6 py-3 rounded-full font-bold text-sm transition-colors"
               >
-                <Phone size={16} /> Đặt lịch lái thử: {HOTLINE_DISPLAY}
+                <Phone size={16} /> Đặt lịch lái thử: {site.hotline}
               </a>
               <a
                 href="#dat-lich"
@@ -394,8 +394,8 @@ export default async function CarensLandingPage() {
                     <p className="font-black mb-1">👉 Đặt lịch lái thử Kia Carens ngay hôm nay</p>
                     <p className="text-sm text-gray-300">
                       Để lại số điện thoại ở form bên cạnh hoặc gọi trực tiếp{" "}
-                      <a href={`tel:${HOTLINE_TEL}`} className="text-white font-semibold underline">
-                        {HOTLINE_DISPLAY}
+                      <a href={site.telHref} className="text-white font-semibold underline">
+                        {site.hotline}
                       </a>
                       . Đội ngũ Kia Gò Vấp sẽ xác nhận lịch trong vòng vài giờ.
                     </p>
@@ -421,14 +421,14 @@ export default async function CarensLandingPage() {
 
               <section className="bg-gradient-to-br from-[#05141F] to-[#0d2137] rounded-2xl p-6 md:p-8 text-white">
                 <h3 className="font-black text-lg mb-2">Showroom Kia Gò Vấp</h3>
-                <p className="text-gray-300 text-sm mb-1">📍 {DEALER_ADDRESS}</p>
+                <p className="text-gray-300 text-sm mb-1">📍 {site.address}</p>
                 <p className="text-gray-300 text-sm mb-1">
                   📞{" "}
-                  <a href={`tel:${HOTLINE_TEL}`} className="hover:text-white font-semibold">
-                    {HOTLINE_DISPLAY}
+                  <a href={site.telHref} className="hover:text-white font-semibold">
+                    {site.hotline}
                   </a>
                 </p>
-                <p className="text-gray-300 text-sm">🕒 Mở cửa 7:30 – 21:00, Thứ 2 – Chủ nhật</p>
+                <p className="text-gray-300 text-sm">🕒 Mở cửa {site.hoursShort}</p>
                 <div className="flex flex-wrap gap-3 mt-4">
                   <Link
                     href="/dang-ky-lai-thu-xe-kia"

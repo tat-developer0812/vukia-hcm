@@ -5,16 +5,19 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import QuoteModal from "@/components/QuoteModal";
 import { ModalProvider } from "@/context/ModalContext";
-import { getCars, getContact } from "@/lib/data";
+import { getCars } from "@/lib/data";
+import { getSite, SITE_URL, type Site } from "@/lib/site";
+import { SiteProvider } from "@/context/SiteContext";
 import FloatingContact from "@/components/FloatingContact";
 import PageViewTracker from "@/components/PageViewTracker";
 
-const siteUrl = "https://www.kiagovaphcm.com";
-const siteTitle = "KIA Gò Vấp HCM – Đại Lý KIA Chính Hãng | 0931.456.204";
-const siteDescription =
-  "Đại lý KIA chính hãng Gò Vấp – KIA Seltos, Sonet, Carens, Sportage, Carnival, Sorento 2025 giá tốt. Hotline: 0931.456.204";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const [site, cars] = await Promise.all([getSite(), getCars()]);
+  const siteTitle = `KIA Gò Vấp HCM – Đại Lý KIA Chính Hãng | ${site.hotline}`;
+  const siteDescription = `Đại lý KIA chính hãng Gò Vấp – KIA Seltos, Sonet, Carens, Sportage, Carnival, Sorento giá tốt, trả góp tới 80%, lái thử miễn phí. Hotline: ${site.hotline}`;
+  const ogImage = cars.find((c) => c.slug === "new-kia-seltos")?.heroImage ?? cars[0]?.heroImage;
+  return {
   title: siteTitle,
   description: siteDescription,
   keywords: "KIA Gò Vấp, đại lý KIA HCM, mua xe KIA, KIA Seltos, KIA Sonet, KIA Carens",
@@ -28,13 +31,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: "KIA Gò Vấp HCM – Đại Lý KIA Chính Hãng",
     description: siteDescription,
-    url: siteUrl,
+    url: SITE_URL,
     siteName: "KIA Gò Vấp HCM",
     locale: "vi_VN",
     type: "website",
     images: [
       {
-        url: "https://kia-hcm.com/wp-content/uploads/neptune-blue-b3a-0006-1.png",
+        url: ogImage ?? `${SITE_URL}/favicon.svg`,
         width: 1200,
         height: 630,
         alt: "Showroom Ô Tô KIA Gò Vấp HCM",
@@ -45,27 +48,29 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "KIA Gò Vấp HCM – Đại Lý KIA Chính Hãng",
     description: siteDescription,
-    images: ["https://kia-hcm.com/wp-content/uploads/neptune-blue-b3a-0006-1.png"],
+    images: ogImage ? [ogImage] : [],
   },
 };
+}
 
-const jsonLd = {
+function dealerJsonLd(site: Site, image?: string) {
+  return {
   "@context": "https://schema.org",
   "@type": "AutoDealer",
-  "@id": `${siteUrl}/#dealer`,
-  name: "Showroom Ô Tô KIA Gò Vấp - TP HCM",
+  "@id": `${SITE_URL}/#dealer`,
+  name: site.fullName,
   alternateName: ["KIA Gò Vấp", "Đại lý KIA Gò Vấp", "KIA Nguyễn Oanh"],
-  url: siteUrl,
-  image: "https://kia-hcm.com/wp-content/uploads/neptune-blue-b3a-0006-1.png",
+  url: SITE_URL,
+  image,
   sameAs: [
-    "https://maps.app.goo.gl/UUAFA73y673nzSfb8",
-    "https://zalo.me/0931456204",
+    site.mapUrl,
+    site.zaloUrl,
   ],
-  telephone: "0931456204",
+  telephone: site.tel,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "189 Nguyễn Oanh",
-    addressLocality: "Phường 10, Quận Gò Vấp",
+    streetAddress: site.streetAddress,
+    addressLocality: site.locality,
     addressRegion: "TP HCM",
     addressCountry: "VN",
     postalCode: "70000",
@@ -75,43 +80,39 @@ const jsonLd = {
     latitude: 10.8326,
     longitude: 106.6648,
   },
-  hasMap: "https://maps.app.goo.gl/UUAFA73y673nzSfb8",
-  openingHours: "Mo-Su 07:30-21:00",
+  hasMap: site.mapUrl,
+  openingHours: site.openingHoursSchema,
   priceRange: "$$",
   areaServed: ["Gò Vấp", "Bình Thạnh", "Tân Bình", "Phú Nhuận", "TP HCM"],
   currenciesAccepted: "VND",
   paymentAccepted: "Tiền mặt, Chuyển khoản, Trả góp",
-};
+  };
+}
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "KIA Gò Vấp HCM",
-  url: siteUrl,
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: `${siteUrl}/?s={search_term_string}`,
-    },
-    "query-input": "required name=search_term_string",
-  },
+  url: SITE_URL,
+  inLanguage: "vi-VN",
 };
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [cars, contact, campaign] = await Promise.all([getCars(), getContact(), getActiveCampaign()]);
+  const [cars, site, campaign] = await Promise.all([getCars(), getSite(), getActiveCampaign()]);
+  const ogImage = cars.find((c) => c.slug === "new-kia-seltos")?.heroImage;
 
   return (
     <>
       <link rel="llms" href="/llms.txt" />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(dealerJsonLd(site, ogImage)) }}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
+      <SiteProvider site={site}>
       <SeasonProvider campaign={campaign}>
       <ModalProvider>
         <PageViewTracker />
@@ -125,11 +126,12 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <main id="main-content" className="pt-[90px]">{children}</main>
         <Footer />
 
-        <FloatingContact hotline={contact.hotline} />
+        <FloatingContact />
 
         <QuoteModal cars={cars} />
       </ModalProvider>
       </SeasonProvider>
+      </SiteProvider>
     </>
   );
 }

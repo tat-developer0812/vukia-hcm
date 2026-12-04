@@ -1,3 +1,4 @@
+import type { Site } from "./site-shared";
 import { client } from "../sanity/client";
 
 export interface CarVariant {
@@ -60,7 +61,7 @@ export function currentMonthLabel(): string {
 }
 
 // Dựng FAQ động theo dữ liệu từng xe (hiển thị + dùng cho FAQPage schema).
-export function buildCarFaqs(car: Car): { q: string; a: string }[] {
+export function buildCarFaqs(car: Car, site: Site): { q: string; a: string }[] {
   const name = cleanCarName(car.name);
   const faqs: { q: string; a: string }[] = [];
 
@@ -73,7 +74,7 @@ export function buildCarFaqs(car: Car): { q: string; a: string }[] {
     prices.length > 1 && topVariant ? ` đến ${topVariant.price} cho bản cao nhất` : "";
   faqs.push({
     q: `Giá xe ${name} bao nhiêu?`,
-    a: `${name} có giá niêm yết từ ${car.startPrice}${rangeText}. Giá lăn bánh tại TP.HCM còn tùy phiên bản, mức khuyến mãi từng tháng và phí trước bạ — liên hệ KIA Gò Vấp 0931.456.204 để nhận báo giá lăn bánh chính xác.`,
+    a: `${name} có giá niêm yết từ ${car.startPrice}${rangeText}. Giá lăn bánh tại TP.HCM còn tùy phiên bản, mức khuyến mãi từng tháng và phí trước bạ — liên hệ KIA Gò Vấp ${site.hotline} để nhận báo giá lăn bánh chính xác.`,
   });
 
   // 2) Phiên bản
@@ -102,13 +103,13 @@ export function buildCarFaqs(car: Car): { q: string; a: string }[] {
     q: `Mua ${name} trả góp tại Gò Vấp như thế nào?`,
     a: `KIA Gò Vấp hỗ trợ trả góp tới 80% giá trị xe qua các ngân hàng liên kết${
       car.downPayment ? `, trả trước từ ${car.downPayment}` : ""
-    }. Thủ tục nhanh gọn, hỗ trợ đổi xe cũ lấy xe mới ngay tại showroom 189 Nguyễn Oanh.`,
+    }. Thủ tục nhanh gọn, hỗ trợ đổi xe cũ lấy xe mới ngay tại showroom ${site.streetAddress}.`,
   });
 
   // 5) Lái thử
   faqs.push({
     q: `Lái thử ${name} ở đâu tại TP.HCM?`,
-    a: `Bạn có thể đăng ký lái thử ${name} miễn phí tại showroom KIA Gò Vấp – 189 Nguyễn Oanh, Phường 10, Quận Gò Vấp. Gọi 0931.456.204 để đặt lịch hoặc yêu cầu lái thử tận nhà.`,
+    a: `Bạn có thể đăng ký lái thử ${name} miễn phí tại showroom KIA Gò Vấp – ${site.streetAddress}, ${site.locality}. Gọi ${site.hotline} để đặt lịch hoặc yêu cầu lái thử tận nhà.`,
   });
 
   return faqs;

@@ -7,8 +7,11 @@ import Logo from "@/components/Logo";
 import { useModal } from "@/context/ModalContext";
 import { trackEvent } from "@/lib/analytics";
 import SeasonBar from "@/components/season/SeasonBar";
+import { useSite } from "@/context/SiteContext";
 
-const DEFAULT_TOP_BAR = (
+function DefaultTopBar() {
+  const site = useSite();
+  return (
   <div className="bg-[#05141F] text-white text-sm py-1.5 px-4">
     <div className="max-w-7xl mx-auto flex items-center justify-between">
       <span className="hidden md:block text-xs tracking-wide">
@@ -16,19 +19,20 @@ const DEFAULT_TOP_BAR = (
       </span>
       <div className="flex items-center gap-4 text-xs w-full md:w-auto justify-center md:justify-end">
         <a
-          href="tel:0931456204"
+          href={site.telHref}
           onClick={() => trackEvent("phone_click", { location: "header" })}
           className="flex items-center gap-1.5 hover:text-[#BB162B] transition-colors"
         >
           <Phone size={13} />
-          <span className="font-semibold">0931.456.204</span>
+          <span className="font-semibold">{site.hotline}</span>
         </a>
         <span className="text-gray-400">|</span>
-        <span className="text-gray-300 hidden sm:block">7:30 – 21:00 · Thứ 2 – CN</span>
+        <span className="text-gray-300 hidden sm:block">{site.hoursShort}</span>
       </div>
     </div>
   </div>
 );
+}
 
 export default function Header({ cars }: { cars: Car[] }) {
   const [open, setOpen] = useState(false);
@@ -49,7 +53,7 @@ export default function Header({ cars }: { cars: Car[] }) {
       }`}
     >
       {/* Top bar: thanh chiến dịch theo mùa nếu đang có, không thì thanh mặc định */}
-      <SeasonBar fallback={DEFAULT_TOP_BAR} />
+      <SeasonBar fallback={<DefaultTopBar />} />
 
       {/* Main nav */}
       <nav className="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">

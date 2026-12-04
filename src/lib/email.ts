@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import { channelOf, type Attribution } from "./attribution";
+import { getSite } from "./site";
 
 // Thoát ký tự HTML: dữ liệu khách nhập không được chèn thẳng vào email
 function esc(v: unknown): string {
@@ -24,6 +25,7 @@ export interface LeadEmailData {
 }
 
 export async function sendLeadNotification(lead: LeadEmailData): Promise<void> {
+  const site = await getSite();
   const raw = process.env.NOTIFY_EMAIL;
   if (!raw) throw new Error("NOTIFY_EMAIL not set");
   // hỗ trợ nhiều email cách nhau bởi dấu phẩy
@@ -77,7 +79,7 @@ export async function sendLeadNotification(lead: LeadEmailData): Promise<void> {
             </a>
           </div>
         </div>
-        <p style="color:#999;font-size:12px;text-align:center;padding:16px">KIA Gò Vấp HCM • 0931.456.204</p>
+        <p style="color:#999;font-size:12px;text-align:center;padding:16px">KIA Gò Vấp HCM • ${esc(site.hotline)}</p>
       </div>
     `,
   });

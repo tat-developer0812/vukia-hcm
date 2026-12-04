@@ -1,9 +1,10 @@
+import { getSite } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { Phone, MapPin, CheckCircle, Star, ArrowRight, Shield, Wrench, CreditCard } from "lucide-react";
 import HeroSlider from "@/components/HeroSlider";
 import QuoteForm from "@/components/QuoteForm";
-import { getCars, getPromotions, getContact, currentMonthLabel } from "@/lib/data";
+import { getCars, getPromotions, currentMonthLabel } from "@/lib/data";
 import { getActiveCampaign } from "@/lib/season";
 import SeasonPromo from "@/components/season/SeasonPromo";
 
@@ -49,12 +50,9 @@ const faqJsonLd = {
 };
 
 export default async function HomePage() {
-  const [cars, promotions, contact, campaign] = await Promise.all([
-    getCars(),
-    getPromotions(),
-    getContact(),
-    getActiveCampaign(),
-  ]);
+  const site = await getSite();
+  const [cars, promotions, campaign] = await Promise.all([getCars(), getPromotions(), getActiveCampaign()]);
+  const contact = site;
 
   return (
     <>
@@ -68,8 +66,8 @@ export default async function HomePage() {
       {/* Quick CTA bar */}
       <div className="bg-[#BB162B] text-white">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-center gap-6 text-sm font-medium">
-          <a href="tel:0931456204" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-            <Phone size={15} /> Gọi ngay: 0931.456.204
+          <a href={site.telHref} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+            <Phone size={15} /> Gọi ngay: {site.hotline}
           </a>
           <Link href="/kia-sportage-2026-lai-thu-go-vap" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <Star size={15} /> Kia Sportage 2026 – Giá &amp; lái thử Gò Vấp
@@ -265,7 +263,7 @@ export default async function HomePage() {
                 <Phone className="text-[#BB162B] shrink-0" size={22} />
                 <div>
                   <p className="text-xs text-gray-400">Hotline tư vấn ({contact.consultant})</p>
-                  <a href="tel:0931456204" className="font-black text-2xl text-[#BB162B] hover:opacity-80 transition-opacity">
+                  <a href={site.telHref} className="font-black text-2xl text-[#BB162B] hover:opacity-80 transition-opacity">
                     {contact.hotline}
                   </a>
                 </div>
@@ -277,7 +275,7 @@ export default async function HomePage() {
                 <p className="text-sm font-semibold text-[#05141F]">189 Nguyễn Oanh</p>
                 <p className="text-xs text-gray-500 mt-1">Phường 10, Quận Gò Vấp, TP HCM</p>
                 <a
-                  href="https://maps.app.goo.gl/UUAFA73y673nzSfb8"
+                  href={site.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-xs text-[#BB162B] font-bold mt-2 inline-block border border-[#BB162B] px-3 py-1 rounded-full hover:bg-[#BB162B] hover:text-white transition-colors"

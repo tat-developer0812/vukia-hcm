@@ -1,3 +1,4 @@
+import { getSite } from "@/lib/site";
 import Link from "next/link";
 import Image from "next/image";
 import { Phone, CheckCircle, Mountain, ShieldCheck, Gauge, ChevronRight } from "lucide-react";
@@ -6,58 +7,27 @@ import { getCars, cleanCarName, parseVndPrice } from "@/lib/data";
 import type { Metadata } from "next";
 
 const PAGE_URL = "https://www.kiagovaphcm.com/kia-sportage-2026-lai-thu-go-vap";
-const HOTLINE_DISPLAY = "0931.456.204";
-const HOTLINE_TEL = "0931456204";
-const DEALER_ADDRESS = "189 Nguyễn Oanh, Phường 10, Quận Gò Vấp, TP HCM";
 const PUBLISHED = "2026-06-12";
 const MODIFIED = "2026-12-03";
 
-export const metadata: Metadata = {
-  title: "Kia Sportage 2026 (5 Chỗ): Giá Lăn Bánh, Trả Góp & Lái Thử TP.HCM",
-  description:
-    "Kia Sportage 2026 tại TP.HCM – SUV 5 chỗ thế hệ mới. Xem bảng giá lăn bánh, ưu đãi giảm tới 20 triệu, hỗ trợ trả góp 80% & đặt lịch lái thử miễn phí tại Kia Gò Vấp – 189 Nguyễn Oanh. Hotline 0931.456.204.",
-  keywords:
-    "kia sportage, kia sportage hcm, kia sportage 2026, giá kia sportage, kia sportage giá lăn bánh, mua kia sportage tphcm, kia sportage trả góp, lái thử kia sportage gò vấp",
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    title: "Kia Sportage 2026: Giá Lăn Bánh, Trả Góp & Lái Thử tại TP.HCM",
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  return {
+    title: "Kia Sportage 2026 (5 Chỗ): Giá Lăn Bánh, Trả Góp & Lái Thử TP.HCM",
     description:
-      "Kia Sportage 2026 tại TP.HCM – SUV 5 chỗ thế hệ mới. Bảng giá lăn bánh, ưu đãi, trả góp 80% & lái thử miễn phí tại Kia Gò Vấp.",
-    url: PAGE_URL,
-    type: "article",
-  },
-};
-
-const articleJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: "Kia Sportage 2026: SUV 5 Chỗ Đáng Lái Thử Nhất Cho Gia Đình TP.HCM",
-  description:
-    "Đánh giá nhanh Kia Sportage 2026 và hướng dẫn đặt lịch lái thử miễn phí tại Kia Gò Vấp.",
-  inLanguage: "vi-VN",
-  datePublished: PUBLISHED,
-  dateModified: MODIFIED,
-  mainEntityOfPage: PAGE_URL,
-  author: {
-    "@type": "Organization",
-    name: "Kia Gò Vấp",
-    url: "https://www.kiagovaphcm.com",
-  },
-  publisher: {
-    "@type": "AutoDealer",
-    "@id": "https://www.kiagovaphcm.com/#dealer",
-    name: "Showroom Ô Tô Kia Gò Vấp",
-    telephone: HOTLINE_TEL,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "189 Nguyễn Oanh",
-      addressLocality: "Phường 10, Quận Gò Vấp",
-      addressRegion: "TP HCM",
-      addressCountry: "VN",
+      `Kia Sportage 2026 tại TP.HCM – SUV 5 chỗ thế hệ mới. Xem bảng giá lăn bánh, ưu đãi tháng này, hỗ trợ trả góp 80% & đặt lịch lái thử miễn phí tại Kia Gò Vấp – 189 Nguyễn Oanh. Hotline ${site.hotline}.`,
+    keywords:
+      "kia sportage, kia sportage hcm, kia sportage 2026, giá kia sportage, kia sportage giá lăn bánh, mua kia sportage tphcm, kia sportage trả góp, lái thử kia sportage gò vấp",
+    alternates: { canonical: PAGE_URL },
+    openGraph: {
+      title: "Kia Sportage 2026: Giá Lăn Bánh, Trả Góp & Lái Thử tại TP.HCM",
+      description:
+        "Kia Sportage 2026 tại TP.HCM – SUV 5 chỗ thế hệ mới. Bảng giá lăn bánh, ưu đãi, trả góp 80% & lái thử miễn phí tại Kia Gò Vấp.",
+      url: PAGE_URL,
+      type: "article",
     },
-  },
-  about: { "@type": "Car", name: "Kia Sportage 2026" },
-};
+  };
+}
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -65,45 +35,6 @@ const breadcrumbJsonLd = {
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Trang chủ", item: "https://www.kiagovaphcm.com/" },
     { "@type": "ListItem", position: 2, name: "Kia Sportage 2026", item: PAGE_URL },
-  ],
-};
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Kia Sportage 2026 có mấy chỗ ngồi?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Kia Sportage 2026 có 5 chỗ ngồi (2 hàng ghế), thuộc phân khúc SUV hạng C. Sportage không có bản 7 chỗ — nếu cần 7 chỗ, khách thường cân nhắc Kia Carens hoặc Kia Sorento.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Lái thử Kia Sportage tại Gò Vấp có mất phí không?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Không. Kia Gò Vấp hỗ trợ lái thử Sportage miễn phí, khách chỉ cần mang theo giấy phép lái xe hạng B trở lên.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Kia Sportage có hỗ trợ trả góp không?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Có. Đại lý Kia Gò Vấp hỗ trợ trả góp tới 80% giá trị xe qua các ngân hàng liên kết, thủ tục hoàn tất ngay tại showroom 189 Nguyễn Oanh.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Giá lăn bánh Kia Sportage 2026 tại TP.HCM là bao nhiêu?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Giá lăn bánh thay đổi theo phiên bản, mức khuyến mãi từng tháng và phí trước bạ tại TP.HCM. Liên hệ Kia Gò Vấp 0931.456.204 để nhận báo giá lăn bánh chính xác cho phiên bản bạn quan tâm.",
-      },
-    },
   ],
 };
 
@@ -126,6 +57,75 @@ const reasons = [
 ];
 
 export default async function SportageArticlePage() {
+  const site = await getSite();
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "Kia Sportage 2026: SUV 5 Chỗ Đáng Lái Thử Nhất Cho Gia Đình TP.HCM",
+    description:
+      "Đánh giá nhanh Kia Sportage 2026 và hướng dẫn đặt lịch lái thử miễn phí tại Kia Gò Vấp.",
+    inLanguage: "vi-VN",
+    datePublished: PUBLISHED,
+    dateModified: MODIFIED,
+    mainEntityOfPage: PAGE_URL,
+    author: {
+      "@type": "Organization",
+      name: "Kia Gò Vấp",
+      url: "https://www.kiagovaphcm.com",
+    },
+    publisher: {
+      "@type": "AutoDealer",
+      "@id": "https://www.kiagovaphcm.com/#dealer",
+      name: "Showroom Ô Tô Kia Gò Vấp",
+      telephone: site.tel,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: site.streetAddress,
+        addressLocality: site.locality,
+        addressRegion: "TP HCM",
+        addressCountry: "VN",
+      },
+    },
+    about: { "@type": "Car", name: "Kia Sportage 2026" },
+  };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Kia Sportage 2026 có mấy chỗ ngồi?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Kia Sportage 2026 có 5 chỗ ngồi (2 hàng ghế), thuộc phân khúc SUV hạng C. Sportage không có bản 7 chỗ — nếu cần 7 chỗ, khách thường cân nhắc Kia Carens hoặc Kia Sorento.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Lái thử Kia Sportage tại Gò Vấp có mất phí không?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Không. Kia Gò Vấp hỗ trợ lái thử Sportage miễn phí, khách chỉ cần mang theo giấy phép lái xe hạng B trở lên.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Kia Sportage có hỗ trợ trả góp không?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Có. Đại lý Kia Gò Vấp hỗ trợ trả góp tới 80% giá trị xe qua các ngân hàng liên kết, thủ tục hoàn tất ngay tại showroom 189 Nguyễn Oanh.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Giá lăn bánh Kia Sportage 2026 tại TP.HCM là bao nhiêu?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Giá lăn bánh thay đổi theo phiên bản, mức khuyến mãi từng tháng và phí trước bạ tại TP.HCM. Liên hệ Kia Gò Vấp ${site.hotline} để nhận báo giá lăn bánh chính xác cho phiên bản bạn quan tâm.`,
+        },
+      },
+    ],
+  };
   const cars = await getCars();
   const sportage = cars.find((c) => c.slug.includes("sportage"));
   const sportageSlug = sportage?.slug ?? "kia-sportage";
@@ -177,10 +177,10 @@ export default async function SportageArticlePage() {
             )}
             <div className="flex flex-wrap justify-center gap-3 mt-6">
               <a
-                href={`tel:${HOTLINE_TEL}`}
+                href={site.telHref}
                 className="flex items-center gap-2 bg-[#BB162B] hover:bg-[#9a1022] text-white px-6 py-3 rounded-full font-bold text-sm transition-colors"
               >
-                <Phone size={16} /> Đặt lịch lái thử: {HOTLINE_DISPLAY}
+                <Phone size={16} /> Đặt lịch lái thử: {site.hotline}
               </a>
               <a
                 href="#dat-lich"
@@ -406,8 +406,8 @@ export default async function SportageArticlePage() {
                     <p className="font-black mb-1">👉 Đặt lịch lái thử Kia Sportage ngay hôm nay</p>
                     <p className="text-sm text-gray-300">
                       Để lại số điện thoại ở form bên cạnh hoặc gọi trực tiếp{" "}
-                      <a href={`tel:${HOTLINE_TEL}`} className="text-white font-semibold underline">
-                        {HOTLINE_DISPLAY}
+                      <a href={site.telHref} className="text-white font-semibold underline">
+                        {site.hotline}
                       </a>
                       . Đội ngũ Kia Gò Vấp sẽ xác nhận lịch trong vòng vài giờ.
                     </p>
@@ -433,14 +433,14 @@ export default async function SportageArticlePage() {
 
               <section className="bg-gradient-to-br from-[#05141F] to-[#0d2137] rounded-2xl p-6 md:p-8 text-white">
                 <h3 className="font-black text-lg mb-2">Showroom Kia Gò Vấp</h3>
-                <p className="text-gray-300 text-sm mb-1">📍 {DEALER_ADDRESS}</p>
+                <p className="text-gray-300 text-sm mb-1">📍 {site.address}</p>
                 <p className="text-gray-300 text-sm mb-1">
                   📞{" "}
-                  <a href={`tel:${HOTLINE_TEL}`} className="hover:text-white font-semibold">
-                    {HOTLINE_DISPLAY}
+                  <a href={site.telHref} className="hover:text-white font-semibold">
+                    {site.hotline}
                   </a>
                 </p>
-                <p className="text-gray-300 text-sm">🕒 Mở cửa 7:30 – 21:00, Thứ 2 – Chủ nhật</p>
+                <p className="text-gray-300 text-sm">🕒 Mở cửa {site.hoursShort}</p>
                 <div className="flex flex-wrap gap-3 mt-4">
                   <Link
                     href="/dang-ky-lai-thu-xe-kia"

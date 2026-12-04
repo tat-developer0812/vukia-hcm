@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Phone, MapPin, Mail, Clock } from "lucide-react";
-import { getCars, getContact } from "@/lib/data";
+import { getCars } from "@/lib/data";
+import { getSite } from "@/lib/site";
 import Logo from "@/components/Logo";
 
 export default async function Footer() {
-  const [cars, contact] = await Promise.all([getCars(), getContact()]);
+  const [cars, contact] = await Promise.all([getCars(), getSite()]);
 
   return (
     <footer className="bg-[#05141F] text-white">
@@ -74,7 +75,7 @@ export default async function Footer() {
               <div>
                 <span className="text-gray-300 text-sm">{contact.address}</span>
                 <a
-                  href="https://maps.app.goo.gl/UUAFA73y673nzSfb8"
+                  href={contact.mapUrl}
                   target="_blank" rel="noopener noreferrer"
                   className="block text-xs text-[#BB162B] hover:underline mt-0.5"
                 >
@@ -85,7 +86,7 @@ export default async function Footer() {
             <li className="flex items-center gap-3">
               <Phone size={16} className="text-[#BB162B] shrink-0" />
               <a
-                href={`tel:${contact.hotline.replace(/\./g, "")}`}
+                href={contact.telHref}
                 className="text-gray-300 hover:text-[#BB162B] text-sm transition-colors font-semibold"
               >
                 {contact.hotline}
@@ -96,19 +97,21 @@ export default async function Footer() {
                 <path d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14S23.732 2 16 2zm6.5 19.5h-2.1l-4.9-6.3v6.3H13V10.5h2.1l4.9 6.3v-6.3H22.5v11z"/>
               </svg>
               <a
-                href={`https://zalo.me/${contact.hotline.replace(/\./g, "")}`}
+                href={contact.zaloUrl}
                 target="_blank" rel="noopener noreferrer"
                 className="text-gray-300 hover:text-[#0068FF] text-sm transition-colors font-semibold"
               >
                 Zalo: {contact.hotline}
               </a>
             </li>
+            {contact.email && (
             <li className="flex items-center gap-3">
               <Mail size={16} className="text-[#BB162B] shrink-0" />
               <a href={`mailto:${contact.email}`} className="text-gray-300 hover:text-[#BB162B] text-sm transition-colors">
                 {contact.email}
               </a>
             </li>
+            )}
             <li className="flex items-start gap-3">
               <Clock size={16} className="text-[#BB162B] mt-0.5 shrink-0" />
               <span className="text-gray-300 text-sm">{contact.hours}</span>
@@ -119,7 +122,7 @@ export default async function Footer() {
 
       <div className="border-t border-gray-700 py-4 px-4">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-gray-500">
-          <p>© 2026 {contact.name}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {contact.name}. All rights reserved.</p>
           <p>Tư vấn viên: {contact.consultant} – {contact.hotline}</p>
         </div>
       </div>

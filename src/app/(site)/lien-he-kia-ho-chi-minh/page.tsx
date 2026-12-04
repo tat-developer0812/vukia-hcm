@@ -1,15 +1,21 @@
+import { getSite } from "@/lib/site";
 import { Phone, MapPin, Mail, Clock } from "lucide-react";
 import QuoteForm from "@/components/QuoteForm";
-import { getCars, getContact } from "@/lib/data";
+import { getCars } from "@/lib/data";
 
-export const metadata = {
-  title: "Liên hệ KIA Gò Vấp – Showroom 189 Nguyễn Oanh | 0931.456.204",
-  description: "Liên hệ showroom KIA Gò Vấp tại 189 Nguyễn Oanh, Phường 10, Quận Gò Vấp, TP HCM. Tư vấn mua xe KIA, báo giá, đặt lịch lái thử. Hotline: 0931.456.204",
+export async function generateMetadata() {
+  const site = await getSite();
+  return {
+  title: `Liên hệ KIA Gò Vấp – Showroom 189 Nguyễn Oanh | ${site.hotline}`,
+  description: `Liên hệ showroom KIA Gò Vấp tại 189 Nguyễn Oanh, Phường 10, Quận Gò Vấp, TP HCM. Tư vấn mua xe KIA, báo giá, đặt lịch lái thử. Hotline: ${site.hotline}`,
   alternates: { canonical: "https://www.kiagovaphcm.com/lien-he-kia-ho-chi-minh" },
-};
+  };
+}
 
 export default async function ContactPage() {
-  const [cars, contact] = await Promise.all([getCars(), getContact()]);
+  const site = await getSite();
+  const cars = await getCars();
+  const contact = site;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -35,7 +41,7 @@ export default async function ContactPage() {
               icon: <Phone className="text-[#BB162B]" size={24} />,
               label: `Hotline (${contact.consultant})`,
               value: contact.hotline,
-              href: `tel:${contact.hotline.replace(/\./g, "")}`,
+              href: contact.telHref,
             },
             {
               icon: (
@@ -45,7 +51,7 @@ export default async function ContactPage() {
               ),
               label: "Zalo",
               value: contact.hotline,
-              href: `https://zalo.me/${contact.hotline.replace(/\./g, "")}`,
+              href: contact.zaloUrl,
             },
             {
               icon: <Mail className="text-[#BB162B]" size={24} />,
@@ -87,7 +93,7 @@ export default async function ContactPage() {
             />
             <div className="px-5 py-3 flex items-center justify-between border-t border-gray-100">
               <p className="text-sm text-gray-500">{contact.address}</p>
-              <a href="https://maps.app.goo.gl/UUAFA73y673nzSfb8"
+              <a href={site.mapUrl}
                 target="_blank" rel="noopener noreferrer"
                 className="shrink-0 ml-4 text-xs font-bold text-[#BB162B] hover:underline">
                 Chỉ đường →

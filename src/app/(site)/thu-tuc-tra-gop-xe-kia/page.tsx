@@ -1,3 +1,4 @@
+import { getSite } from "@/lib/site";
 import { CreditCard, CheckCircle, Phone, FileText } from "lucide-react";
 import QuoteForm from "@/components/QuoteForm";
 import { getCars } from "@/lib/data";
@@ -24,6 +25,7 @@ const docs = [
 ];
 
 export default async function FinancingPage() {
+  const site = await getSite();
   const cars = await getCars();
   return (
     <div className="min-h-screen bg-gray-50">
@@ -88,9 +90,9 @@ export default async function FinancingPage() {
                   </div>
                 ))}
               </div>
-              <a href="tel:0931456204"
+              <a href={site.telHref}
                 className="mt-5 flex items-center justify-center gap-2 bg-[#BB162B] hover:bg-[#9a1022] text-white py-3 rounded-full font-bold text-sm transition-colors">
-                <Phone size={16} /> 0931.456.204
+                <Phone size={16} /> {site.hotline}
               </a>
             </div>
           </div>

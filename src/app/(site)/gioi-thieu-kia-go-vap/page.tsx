@@ -1,46 +1,22 @@
+import { getSite } from "@/lib/site";
 import { CheckCircle, MapPin, Phone, Shield, Star, Wrench, CreditCard, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { getContact } from "@/lib/data";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Showroom KIA 189 Nguyễn Oanh, P.10, Gò Vấp – Giờ Mở Cửa & Chỉ Đường",
-  description:
-    "KIA Gò Vấp – 189 Nguyễn Oanh, Phường 10, Quận Gò Vấp, TP HCM. Mở cửa 7:30–21:00 cả tuần. Xem xe, lái thử, báo giá lăn bánh, bảo dưỡng chính hãng. Hotline 0931.456.204.",
-  alternates: { canonical: "https://www.kiagovaphcm.com/gioi-thieu-kia-go-vap" },
-  openGraph: {
-    title: "Showroom KIA Gò Vấp – Đại Lý Chính Hãng 189 Nguyễn Oanh",
-    description: "Đại lý KIA chính hãng tại Gò Vấp, TP HCM. 189 Nguyễn Oanh, Phường 10, Quận Gò Vấp.",
-    url: "https://www.kiagovaphcm.com/gioi-thieu-kia-go-vap",
-  },
-};
-
-const orgJsonLd = {
-  "@context": "https://schema.org",
-  "@type": ["AutoDealer", "LocalBusiness"],
-  "@id": "https://www.kiagovaphcm.com/#dealer",
-  name: "Showroom Ô Tô KIA Gò Vấp",
-  alternateName: ["Đại lý KIA Gò Vấp", "KIA Nguyễn Oanh", "Showroom KIA Gò Vấp"],
-  description:
-    "Đại lý KIA chính hãng tại Gò Vấp, TP HCM. Bán và bảo dưỡng xe KIA chính hãng. Đội ngũ tư vấn chuyên nghiệp, bảo hành 5 năm/150.000km.",
-  url: "https://www.kiagovaphcm.com",
-  telephone: "0931456204",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "189 Nguyễn Oanh",
-    addressLocality: "Phường 10, Quận Gò Vấp",
-    addressRegion: "TP HCM",
-    addressCountry: "VN",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 10.8326,
-    longitude: 106.6648,
-  },
-  hasMap: "https://maps.app.goo.gl/UUAFA73y673nzSfb8",
-  openingHours: "Mo-Su 07:30-21:00",
-  areaServed: ["Gò Vấp", "Bình Thạnh", "Tân Bình", "Phú Nhuận", "TP HCM"],
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  return {
+    title: "Showroom KIA 189 Nguyễn Oanh, P.10, Gò Vấp – Giờ Mở Cửa & Chỉ Đường",
+    description:
+      `KIA Gò Vấp – 189 Nguyễn Oanh, Phường 10, Quận Gò Vấp, TP HCM. Mở cửa 7:30–21:00 cả tuần. Xem xe, lái thử, báo giá lăn bánh, bảo dưỡng chính hãng. Hotline ${site.hotline}.`,
+    alternates: { canonical: "https://www.kiagovaphcm.com/gioi-thieu-kia-go-vap" },
+    openGraph: {
+      title: "Showroom KIA Gò Vấp – Đại Lý Chính Hãng 189 Nguyễn Oanh",
+      description: "Đại lý KIA chính hãng tại Gò Vấp, TP HCM. 189 Nguyễn Oanh, Phường 10, Quận Gò Vấp.",
+      url: "https://www.kiagovaphcm.com/gioi-thieu-kia-go-vap",
+    },
+  };
+}
 
 const stats = [
   { value: "500+", label: "Xe đã bàn giao" },
@@ -83,7 +59,34 @@ const strengths = [
 ];
 
 export default async function AboutPage() {
-  const contact = await getContact();
+  const site = await getSite();
+  const orgJsonLd = {
+    "@context": "https://schema.org",
+    "@type": ["AutoDealer", "LocalBusiness"],
+    "@id": "https://www.kiagovaphcm.com/#dealer",
+    name: "Showroom Ô Tô KIA Gò Vấp",
+    alternateName: ["Đại lý KIA Gò Vấp", "KIA Nguyễn Oanh", "Showroom KIA Gò Vấp"],
+    description:
+      "Đại lý KIA chính hãng tại Gò Vấp, TP HCM. Bán và bảo dưỡng xe KIA chính hãng. Đội ngũ tư vấn chuyên nghiệp, bảo hành 5 năm/150.000km.",
+    url: "https://www.kiagovaphcm.com",
+    telephone: site.tel,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.streetAddress,
+      addressLocality: site.locality,
+      addressRegion: "TP HCM",
+      addressCountry: "VN",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 10.8326,
+      longitude: 106.6648,
+    },
+    hasMap: site.mapUrl,
+    openingHours: site.openingHoursSchema,
+    areaServed: ["Gò Vấp", "Bình Thạnh", "Tân Bình", "Phú Nhuận", "TP HCM"],
+  };
+  const contact = site;
 
   return (
     <>
@@ -107,7 +110,7 @@ export default async function AboutPage() {
               </p>
               <div className="flex flex-wrap gap-3 mt-6">
                 <a
-                  href="tel:0931456204"
+                  href={site.telHref}
                   className="flex items-center gap-2 bg-[#BB162B] hover:bg-[#9a1022] text-white px-6 py-3 rounded-full font-bold text-sm transition-colors"
                 >
                   <Phone size={16} /> Gọi tư vấn ngay
@@ -178,7 +181,7 @@ export default async function AboutPage() {
                       <p className="text-xs text-gray-400 mb-0.5">Địa chỉ KIA Nguyễn Oanh</p>
                       <p className="text-sm font-semibold">{contact.address}</p>
                       <a
-                        href="https://maps.app.goo.gl/UUAFA73y673nzSfb8"
+                        href={site.mapUrl}
                         target="_blank" rel="noopener noreferrer"
                         className="text-xs text-[#BB162B] hover:underline mt-1 inline-block"
                       >
@@ -190,7 +193,7 @@ export default async function AboutPage() {
                     <Phone size={18} className="text-[#BB162B] shrink-0" />
                     <div>
                       <p className="text-xs text-gray-400 mb-0.5">Hotline tư vấn</p>
-                      <a href="tel:0931456204" className="font-black text-2xl text-[#BB162B] hover:opacity-80">
+                      <a href={site.telHref} className="font-black text-2xl text-[#BB162B] hover:opacity-80">
                         {contact.hotline}
                       </a>
                     </div>
@@ -235,10 +238,10 @@ export default async function AboutPage() {
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <a
-                href="tel:0931456204"
+                href={site.telHref}
                 className="flex items-center gap-2 bg-[#BB162B] hover:bg-[#9a1022] text-white px-7 py-3 rounded-full font-bold text-sm transition-colors"
               >
-                <Phone size={16} /> 0931.456.204
+                <Phone size={16} /> {site.hotline}
               </a>
               <Link
                 href="/dang-ky-lai-thu-xe-kia"

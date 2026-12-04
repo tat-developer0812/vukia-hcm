@@ -1,3 +1,4 @@
+import { getSite } from "@/lib/site";
 import Link from "next/link";
 import Image from "next/image";
 import { CheckCircle, ChevronRight, Phone } from "lucide-react";
@@ -10,8 +11,6 @@ import { getActiveCampaign, formatVnDate, type SeasonCampaign } from "@/lib/seas
 
 // URL cố định dùng lại mọi mùa (tích lũy uy tín SEO) — chỉ đổi title/nội dung theo chiến dịch.
 const PAGE_URL = "https://www.kiagovaphcm.com/khuyen-mai-xe-kia-go-vap";
-const HOTLINE_TEL = "0931456204";
-const HOTLINE_DISPLAY = "0931.456.204";
 
 function seoTitle(c: SeasonCampaign | null): { title: string; h1: string } {
   const month = currentMonthLabel(); // "tháng 12/2026"
@@ -51,11 +50,11 @@ function capitalize(s: string) {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const campaign = await getActiveCampaign();
+  const [campaign, site] = await Promise.all([getActiveCampaign(), getSite()]);
   const { title } = seoTitle(campaign);
   const description = `${title}. Bảng giá niêm yết các dòng xe Kia, ưu đãi đang áp dụng${
     campaign ? ` đến ${formatVnDate(campaign.endDate)}` : ""
-  }, hỗ trợ trả góp tới 80% và lái thử miễn phí tại 189 Nguyễn Oanh, Gò Vấp. Hotline ${HOTLINE_DISPLAY}.`;
+  }, hỗ trợ trả góp tới 80% và lái thử miễn phí tại 189 Nguyễn Oanh, Gò Vấp. Hotline ${site.hotline}.`;
   return {
     title,
     description,
@@ -64,26 +63,26 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const FAQ = [
-  {
-    q: "Ưu đãi trên trang này áp dụng đến khi nào?",
-    a: "Mỗi chương trình đều ghi rõ hạn áp dụng. Ưu đãi có thể khác nhau theo phiên bản và màu xe — để lại số điện thoại hoặc gọi 0931.456.204 để nhận báo giá lăn bánh chính xác cho xe bạn chọn.",
-  },
-  {
-    q: "Nên mua xe cuối năm hay đợi sang năm mới?",
-    a: "Cuối năm đại lý thường đẩy mạnh ưu đãi và bạn có xe để đi lại dịp Tết. Đầu năm nhiều khách chọn mua xe khai xuân. Điều quan trọng là so sánh giá lăn bánh thực tế tại thời điểm mua — tư vấn viên Kia Gò Vấp sẽ báo cả hai phương án để bạn quyết định.",
-  },
-  {
-    q: "Muốn nhận xe trước Tết cần chuẩn bị gì?",
-    a: "Nên chốt xe sớm vì cận Tết ngân hàng duyệt vay và cơ quan đăng ký xe thường đông. Chuẩn bị CCCD, sổ hộ khẩu/xác nhận cư trú (nếu vay thêm giấy tờ thu nhập). Tư vấn viên sẽ báo lịch giao xe dự kiến theo từng phiên bản còn sẵn.",
-  },
-  {
-    q: "Mua xe trả góp dịp cuối năm cần trả trước bao nhiêu?",
-    a: "Kia Gò Vấp hỗ trợ vay tới 80% giá trị xe qua ngân hàng liên kết. Số tiền trả trước tùy dòng xe, phiên bản và chi phí lăn bánh; tư vấn viên sẽ lập bảng trả góp chi tiết theo thu nhập của bạn.",
-  },
-];
-
 export default async function PromotionPage() {
+  const site = await getSite();
+  const FAQ = [
+    {
+      q: "Ưu đãi trên trang này áp dụng đến khi nào?",
+      a: `Mỗi chương trình đều ghi rõ hạn áp dụng. Ưu đãi có thể khác nhau theo phiên bản và màu xe — để lại số điện thoại hoặc gọi ${site.hotline} để nhận báo giá lăn bánh chính xác cho xe bạn chọn.`,
+    },
+    {
+      q: "Nên mua xe cuối năm hay đợi sang năm mới?",
+      a: "Cuối năm đại lý thường đẩy mạnh ưu đãi và bạn có xe để đi lại dịp Tết. Đầu năm nhiều khách chọn mua xe khai xuân. Điều quan trọng là so sánh giá lăn bánh thực tế tại thời điểm mua — tư vấn viên Kia Gò Vấp sẽ báo cả hai phương án để bạn quyết định.",
+    },
+    {
+      q: "Muốn nhận xe trước Tết cần chuẩn bị gì?",
+      a: "Nên chốt xe sớm vì cận Tết ngân hàng duyệt vay và cơ quan đăng ký xe thường đông. Chuẩn bị CCCD, sổ hộ khẩu/xác nhận cư trú (nếu vay thêm giấy tờ thu nhập). Tư vấn viên sẽ báo lịch giao xe dự kiến theo từng phiên bản còn sẵn.",
+    },
+    {
+      q: "Mua xe trả góp dịp cuối năm cần trả trước bao nhiêu?",
+      a: "Kia Gò Vấp hỗ trợ vay tới 80% giá trị xe qua ngân hàng liên kết. Số tiền trả trước tùy dòng xe, phiên bản và chi phí lăn bánh; tư vấn viên sẽ lập bảng trả góp chi tiết theo thu nhập của bạn.",
+    },
+  ];
   const [cars, promotions, campaign] = await Promise.all([getCars(), getPromotions(), getActiveCampaign()]);
   const { h1 } = seoTitle(campaign);
   const offerBySlug = new Map((campaign?.carOffers ?? []).map((o) => [o.carSlug, o.text]));
@@ -177,7 +176,7 @@ export default async function PromotionPage() {
               <ol className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 space-y-3 text-sm text-gray-700">
                 {[
                   "Chọn dòng xe và phiên bản quan tâm (xem bảng giá phía trên).",
-                  "Để lại số điện thoại ở form hoặc gọi " + HOTLINE_DISPLAY + " — tư vấn viên gửi bảng lăn bánh theo ưu đãi đang áp dụng.",
+                  "Để lại số điện thoại ở form hoặc gọi " + site.hotline + " — tư vấn viên gửi bảng lăn bánh theo ưu đãi đang áp dụng.",
                   "Nếu mua trả góp: nhận bảng tính trả trước và trả hằng tháng theo thu nhập.",
                   "Lái thử miễn phí tại showroom 189 Nguyễn Oanh hoặc tận nhà, rồi chốt xe.",
                 ].map((s, i) => (
@@ -218,10 +217,10 @@ export default async function PromotionPage() {
             <div className="sticky top-[94px] space-y-4" id="bao-gia">
               <QuoteForm cars={cars} page="promo_landing" />
               <a
-                href={`tel:${HOTLINE_TEL}`}
+                href={site.telHref}
                 className="flex items-center justify-center gap-2 bg-[#05141F] text-white rounded-xl py-3 text-sm font-bold"
               >
-                <Phone size={16} /> Gọi ngay {HOTLINE_DISPLAY}
+                <Phone size={16} /> Gọi ngay {site.hotline}
               </a>
             </div>
           </aside>

@@ -7,6 +7,7 @@ import { trackEvent } from "@/lib/analytics";
 import { getVisitorId } from "@/lib/visitor";
 import { getAttribution } from "@/lib/attribution";
 import { useSeason } from "@/context/SeasonContext";
+import { useSite } from "@/context/SiteContext";
 
 interface QuoteFormProps {
   cars: Car[];
@@ -28,6 +29,7 @@ export default function QuoteForm({
   onSuccess,
 }: QuoteFormProps) {
   const campaign = useSeason();
+  const site = useSite();
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -68,7 +70,7 @@ export default function QuoteForm({
     <>
       {toast && (
         <Toast
-          message={campaign?.afterSubmitMessage || "Đã gửi thành công! Tư vấn viên Vũ sẽ liên hệ bạn sớm nhất."}
+          message={campaign?.afterSubmitMessage || `Đã gửi thành công! Tư vấn viên ${site.consultant} sẽ liên hệ bạn sớm nhất.`}
           onClose={() => setToast(false)}
         />
       )}
@@ -180,12 +182,12 @@ export default function QuoteForm({
             {loading ? "Đang gửi..." : (submitLabel ?? "Nhận báo giá")}
           </button>
           <a
-            href="tel:0931456204"
+            href={site.telHref}
             onClick={() => trackEvent("phone_click", { location: "quote_form" })}
             className="w-full border border-[#05141F] text-[#05141F] hover:bg-[#05141F] hover:text-white py-3 rounded-lg font-semibold flex items-center justify-center gap-2 transition-colors text-sm"
           >
             <Phone size={16} />
-            Gọi: 0931.456.204
+            Gọi: {site.hotline}
           </a>
         </form>
       </div>
