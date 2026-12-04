@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "vercel": "npx -y vercel -Q ~/.vercel-kiahcm",
+    "deploy": "npx -y vercel deploy --prod -y -Q ~/.vercel-kiahcm",
+    "deploy:preview": "npx -y vercel deploy -y -Q ~/.vercel-kiahcm"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",
