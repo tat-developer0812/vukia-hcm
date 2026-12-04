@@ -115,6 +115,34 @@ export const post = defineType({
     }),
     defineField({ name: "publishedAt", title: "Ngày đăng", type: "datetime", group: "content", initialValue: () => new Date().toISOString(), validation: (R) => R.required() }),
     defineField({ name: "seoTitle", title: "Tiêu đề SEO (tùy chọn)", type: "string", group: "seo", description: "Để trống = dùng tiêu đề bài. ≤ 65 ký tự", validation: (R) => R.max(70) }),
+    defineField({
+      name: "sources",
+      group: "seo",
+      title: "Nguồn tham khảo",
+      type: "array",
+      description: "Nguồn của số liệu (giá, thông số, quy định). Không hiển thị trên web — dùng để kiểm tra lại.",
+      of: [
+        {
+          type: "object",
+          name: "source",
+          fields: [
+            { name: "url", title: "URL", type: "url" },
+            { name: "title", title: "Tên nguồn", type: "string" },
+            { name: "note", title: "Ghi chú (số liệu lấy từ nguồn)", type: "text", rows: 2 },
+            { name: "accessedAt", title: "Ngày truy cập", type: "date" },
+          ],
+          preview: { select: { title: "title", subtitle: "url" } },
+        },
+      ],
+    }),
+    defineField({
+      name: "reviewNote",
+      group: "seo",
+      title: "Ghi chú kiểm duyệt",
+      type: "text",
+      rows: 4,
+      description: "Bản nháp tự động ghi lại đã đổi gì và vì sao. Đọc trước khi bấm Publish.",
+    }),
   ],
   orderings: [{ title: "Mới nhất", name: "publishedDesc", by: [{ field: "publishedAt", direction: "desc" }] }],
   preview: {
