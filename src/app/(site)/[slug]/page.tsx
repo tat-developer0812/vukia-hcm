@@ -8,6 +8,7 @@ import CarDetailTracker from "@/components/CarDetailTracker";
 import { getCars, getPromotions, cleanCarName, parseVndPrice, currentMonthLabel, buildCarFaqs, formatPriceShort, formatVnd, toCarOptions } from "@/lib/data";
 import { getActiveCampaign, SEASON_STYLE, formatVnDate } from "@/lib/season";
 import { getPostsForCar } from "@/lib/posts";
+import { Snowflake, Stocking } from "@/components/season/NoelArt";
 import { getSite, dealerRef } from "@/lib/site";
 import { estimateRollingCost, seatsOf, ROLLING_COST_UPDATED } from "@/lib/rolling-cost";
 
@@ -339,8 +340,15 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
             <div
               className={`bg-gradient-to-r ${
                 campaign ? (SEASON_STYLE[campaign.theme] ?? SEASON_STYLE["cuoi-nam"]).section : "from-[#05141F] to-[#1a3a5c]"
-              } rounded-2xl p-6 text-white`}
+              } relative overflow-hidden rounded-2xl p-6 text-white`}
             >
+              {campaign?.theme === "noel" && (
+                <>
+                  <Stocking className="absolute top-0 right-4 w-6 h-auto" />
+                  <Snowflake className="absolute top-10 right-14 w-4 h-4 text-white/40" />
+                  <Snowflake className="absolute bottom-4 right-6 w-6 h-6 text-white/20" />
+                </>
+              )}
               <h2 className="text-lg font-black mb-1">
                 {campaign ? campaign.title : `Khuyến mãi ${currentMonthLabel()}`}
               </h2>

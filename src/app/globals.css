@@ -46,10 +46,26 @@ body {
   margin-top: 10px;
 }
 
-/* Tuyết rơi cho theme Noel (components/season/Snow.tsx) */
-@keyframes snowfall {
-  0% { transform: translate3d(0, -10px, 0); opacity: 0; }
-  10% { opacity: 1; }
-  100% { transform: translate3d(24px, 520px, 0); opacity: 0; }
+
+/* ── Trang trí Noel (components/season/NoelArt.tsx) ──
+   Chỉ animate transform/opacity → chạy trên GPU, không reflow; tắt hẳn khi người dùng chọn giảm chuyển động. */
+.noel-flake { transform: translate3d(0, -24px, 0); will-change: transform; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes noel-fall {
+    0% { transform: translate3d(0, -24px, 0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translate3d(var(--drift, 20px), var(--fall, 600px), 0) rotate(180deg); opacity: 0; }
+  }
+  @keyframes noel-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  @keyframes noel-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+  @keyframes noel-wave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-14deg); } }
+  @keyframes noel-swing { 0%, 100% { transform: rotate(6deg); } 50% { transform: rotate(-6deg); } }
+  @keyframes noel-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .noel-flake { animation: noel-fall linear infinite; }
+  .noel-twinkle { animation: noel-twinkle 2.4s ease-in-out infinite; }
+  .noel-star { transform-box: fill-box; transform-origin: center; animation: noel-pulse 2s ease-in-out infinite; }
+  .noel-wave { transform-box: fill-box; transform-origin: 0% 100%; animation: noel-wave 1.6s ease-in-out infinite; }
+  .noel-swing { transform-box: view-box; transform-origin: 20px 0; animation: noel-swing 3.2s ease-in-out infinite; }
+  .noel-bob { animation: noel-bob 2.8s ease-in-out infinite; }
 }
-.snowflake { animation-name: snowfall; animation-timing-function: linear; animation-iteration-count: infinite; }
+@media (prefers-reduced-motion: reduce) { .noel-flake { display: none; } }

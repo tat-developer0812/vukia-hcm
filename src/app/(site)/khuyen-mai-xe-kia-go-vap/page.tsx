@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import QuoteForm from "@/components/QuoteForm";
 import SeasonPromo from "@/components/season/SeasonPromo";
 import SeasonDecor from "@/components/season/SeasonDecor";
+import { SnowfallFlakes } from "@/components/season/NoelArt";
 import { getCars, getPromotions, cleanCarName, parseVndPrice, currentMonthLabel, toCarOptions } from "@/lib/data";
 import { getActiveCampaign, formatVnDate, type SeasonCampaign } from "@/lib/season";
 
@@ -122,7 +123,11 @@ export default async function PromotionPage() {
         </div>
 
         <div className="relative overflow-hidden bg-[#05141F] text-white px-4 pt-10 pb-6 text-center">
-          {campaign && <SeasonDecor theme={campaign.theme} className="absolute -top-4 -left-6 w-40 md:w-56 opacity-60" flip />}
+          {campaign?.theme === "noel" ? (
+            <SnowfallFlakes fall={260} count={8} />
+          ) : (
+            campaign && <SeasonDecor theme={campaign.theme} className="absolute -top-4 -left-6 w-40 md:w-56 opacity-60" flip />
+          )}
           <h1 className="relative text-2xl md:text-4xl font-black leading-tight max-w-4xl mx-auto">{h1}</h1>
           <p className="relative text-gray-300 text-sm mt-3 max-w-2xl mx-auto">
             Tổng hợp ưu đãi đang áp dụng, giá niêm yết các dòng xe Kia và cách nhận báo giá lăn bánh tốt nhất tại showroom

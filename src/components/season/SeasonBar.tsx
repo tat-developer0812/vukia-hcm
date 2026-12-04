@@ -5,6 +5,7 @@ import { useSeason } from "@/context/SeasonContext";
 import { useModal } from "@/context/ModalContext";
 import { SEASON_STYLE, daysUntil } from "@/lib/season-shared";
 import { trackEvent } from "@/lib/analytics";
+import { Snowflake } from "./NoelArt";
 
 const HIDE_KEY = "kia_season_bar_hidden";
 
@@ -46,7 +47,11 @@ export default function SeasonBar({ fallback }: { fallback: React.ReactNode }) {
   return (
     <div className={`${style.bar} ${style.barText} text-xs py-1.5 px-4`} role="region" aria-label={campaign.title}>
       <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 sm:gap-3">
-        <Gift size={14} className="shrink-0 hidden sm:block" aria-hidden="true" />
+        {campaign.theme === "noel" ? (
+          <Snowflake className="w-3.5 h-3.5 shrink-0 hidden sm:block" />
+        ) : (
+          <Gift size={14} className="shrink-0 hidden sm:block" aria-hidden="true" />
+        )}
         <span className="font-semibold truncate">{campaign.barText}</span>
         {countdown && (
           <span className={`hidden md:inline-block ${style.chip} font-black px-2 py-0.5 rounded-full`}>{countdown}</span>

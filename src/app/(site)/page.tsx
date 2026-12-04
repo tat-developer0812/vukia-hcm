@@ -7,6 +7,7 @@ import QuoteForm from "@/components/QuoteForm";
 import { getCars, getPromotions, currentMonthLabel, toCarOptions, toHeroCars } from "@/lib/data";
 import { getActiveCampaign } from "@/lib/season";
 import SeasonPromo from "@/components/season/SeasonPromo";
+import { SnowfallFlakes } from "@/components/season/NoelArt";
 
 const HOME_URL = "https://www.kiagovaphcm.com";
 
@@ -61,7 +62,10 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 className="sr-only">Showroom Ô Tô KIA Gò Vấp – Đại Lý KIA Chính Hãng Tại TP HCM</h1>
-      <HeroSlider cars={toHeroCars(cars)} />
+      <div className="relative">
+        <HeroSlider cars={toHeroCars(cars)} />
+        {campaign?.theme === "noel" && <SnowfallFlakes fall={560} count={10} />}
+      </div>
 
       {/* Quick CTA bar */}
       <div className="bg-[#BB162B] text-white">

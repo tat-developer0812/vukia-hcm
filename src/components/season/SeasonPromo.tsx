@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CheckCircle, ChevronRight } from "lucide-react";
 import SeasonDecor from "./SeasonDecor";
-import Snow from "./Snow";
+import { NoelGround, SnowfallFlakes, Stocking } from "./NoelArt";
 import QuoteButton from "@/components/QuoteButton";
 import { SEASON_STYLE, formatVnDate, type SeasonCampaign } from "@/lib/season-shared";
 
@@ -19,10 +19,25 @@ export default function SeasonPromo({
   const Heading = headingLevel;
 
   return (
-    <section className={`relative overflow-hidden bg-gradient-to-br ${style.section} py-12 px-4`}>
-      {campaign.theme === "noel" && <Snow />}
-      <SeasonDecor theme={campaign.theme} className="absolute -top-2 -right-4 w-48 md:w-72 opacity-70" />
-      <SeasonDecor theme={campaign.theme} flip className="absolute -bottom-6 -left-6 w-40 md:w-60 opacity-40 rotate-180" />
+    <section
+      className={`relative overflow-hidden bg-gradient-to-br ${style.section} px-4 ${
+        campaign.theme === "noel" ? "pt-12 pb-36 md:pb-44" : "py-12"
+      }`}
+    >
+      {campaign.theme === "noel" ? (
+        <>
+          {/* Noel: tuyết rơi, 2 chiếc tất treo góc trên, dải tuyết có cây thông/quà/người tuyết/ông già Noel (vùng pb đã chừa sẵn) */}
+          <SnowfallFlakes fall={900} />
+          <Stocking className="absolute top-0 left-3 md:left-10 w-6 md:w-9 h-auto" />
+          <Stocking className="absolute top-0 right-3 md:right-10 w-6 md:w-9 h-auto" />
+          <NoelGround />
+        </>
+      ) : (
+        <>
+          <SeasonDecor theme={campaign.theme} className="absolute -top-2 -right-4 w-48 md:w-72 opacity-70" />
+          <SeasonDecor theme={campaign.theme} flip className="absolute -bottom-6 -left-6 w-40 md:w-60 opacity-40 rotate-180" />
+        </>
+      )}
 
       <div className="relative max-w-7xl mx-auto">
         <div className="text-center mb-8">
