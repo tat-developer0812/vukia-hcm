@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false, // không lộ "x-powered-by: Next.js"
   // URL của web cũ (WordPress) vẫn còn khách/Google truy cập → chuyển 308 sang trang mới tương ứng
   // thay vì 404, giữ lại traffic và uy tín SEO cũ.
   async redirects() {

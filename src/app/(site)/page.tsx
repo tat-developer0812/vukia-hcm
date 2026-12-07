@@ -50,6 +50,10 @@ const faqJsonLd = {
   ],
 };
 
+export const metadata = {
+  alternates: { canonical: "https://www.kiagovaphcm.com/" },
+};
+
 export default async function HomePage() {
   const site = await getSite();
   const [cars, promotions, campaign] = await Promise.all([getCars(), getPromotions(), getActiveCampaign()]);

@@ -15,7 +15,7 @@ import PageViewTracker from "@/components/PageViewTracker";
 export async function generateMetadata(): Promise<Metadata> {
   const [site, cars] = await Promise.all([getSite(), getCars()]);
   const siteTitle = `KIA Gò Vấp HCM – Đại Lý KIA Chính Hãng | ${site.hotline}`;
-  const siteDescription = `Showroom Kia TP.HCM (Sài Gòn) chính hãng tại Gò Vấp – bảng giá lăn bánh Seltos, Sonet, Carens, Sportage, Carnival, Sorento, trả góp tới 80%, lái thử miễn phí. Hotline: ${site.hotline}`;
+  const siteDescription = `Showroom Kia TP.HCM (Sài Gòn) tại Gò Vấp: giá lăn bánh Seltos, Sonet, Carens, Sportage, Carnival; trả góp 80%, lái thử miễn phí. Gọi ${site.hotline}`; // ≤ 155 ký tự để Google không cắt
   const ogImage = cars.find((c) => c.slug === "new-kia-seltos")?.heroImage ?? cars[0]?.heroImage;
   return {
   title: siteTitle,
@@ -38,8 +38,6 @@ export async function generateMetadata(): Promise<Metadata> {
     images: [
       {
         url: ogImage ?? `${SITE_URL}/favicon.svg`,
-        width: 1200,
-        height: 630,
         alt: "Showroom Ô Tô KIA Gò Vấp HCM",
       },
     ],
@@ -91,6 +89,8 @@ function dealerJsonLd(site: Site, image?: string) {
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
+  "@id": `${SITE_URL}/#website`,
+  publisher: { "@id": `${SITE_URL}/#dealer` },
   "@type": "WebSite",
   name: "KIA Gò Vấp HCM",
   url: SITE_URL,

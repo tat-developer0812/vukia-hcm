@@ -85,11 +85,12 @@ export default function QuoteForm({
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-3">
+        <form onSubmit={handleSubmit} method="post" action="/api/leads" className="space-y-3">
           {/* Honeypot — ẩn với người dùng thật, chỉ bot mới điền */}
           <input
             type="text"
             name="company"
+            aria-label="Không điền ô này"
             tabIndex={-1}
             autoComplete="off"
             aria-hidden="true"
