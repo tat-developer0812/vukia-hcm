@@ -101,7 +101,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <article className="lg:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm p-5 md:p-10">
             <p className="text-xs uppercase tracking-wider text-[#BB162B] font-bold">{CATEGORY_LABEL[post.category]}</p>
             <h1 className="text-2xl md:text-4xl font-black text-[#05141F] mt-2 leading-tight">{post.title}</h1>
-            <p className="flex items-center gap-2 text-xs text-gray-400 mt-3">
+            <p className="flex items-center gap-2 text-xs text-gray-500 mt-3">
               <span>Kia Gò Vấp · Cập nhật {formatDateVi(post.updatedAt)}</span>
               <span>·</span>
               <Clock size={12} /> <span>{readingMinutes(post.body)} phút đọc</span>

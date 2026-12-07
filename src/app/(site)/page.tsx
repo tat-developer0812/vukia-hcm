@@ -150,14 +150,14 @@ export default async function HomePage() {
                     {car.name}
                   </h3>
                   <div className="mt-1 sm:mt-2">
-                    <p className="text-[10px] sm:text-xs text-gray-400">Giá từ</p>
+                    <p className="text-[10px] sm:text-xs text-gray-500">Giá từ</p>
                     <p className="text-sm sm:text-xl font-black text-[#BB162B]">{car.startPrice}</p>
                   </div>
                   <p className="text-[10px] sm:text-xs text-gray-500 mt-0.5 sm:mt-1 hidden sm:block">
                     Trả trước từ: <span className="font-semibold">{car.downPayment}</span>
                   </p>
                   <div className="mt-2 sm:mt-4 pt-2 sm:pt-4 border-t border-gray-100 flex items-center justify-between">
-                    <span className="text-[10px] sm:text-xs text-gray-400 hidden sm:block">{car.specs.seats} chỗ · {car.specs.fuel}</span>
+                    <span className="text-[10px] sm:text-xs text-gray-500 hidden sm:block">{car.specs.seats} chỗ · {car.specs.fuel}</span>
                     <span className="text-[10px] sm:text-xs font-semibold text-[#BB162B] flex items-center gap-1 w-full sm:w-auto justify-center sm:justify-end">
                       Báo giá <ArrowRight size={10} />
                     </span>
@@ -266,7 +266,7 @@ export default async function HomePage() {
               <div className="flex items-center gap-4 p-4 bg-white rounded-xl border border-gray-100 shadow-sm">
                 <Phone className="text-[#BB162B] shrink-0" size={22} />
                 <div>
-                  <p className="text-xs text-gray-400">Hotline tư vấn ({contact.consultant})</p>
+                  <p className="text-xs text-gray-500">Hotline tư vấn ({contact.consultant})</p>
                   <a href={site.telHref} className="font-black text-2xl text-[#BB162B] hover:opacity-80 transition-opacity">
                     {contact.hotline}
                   </a>

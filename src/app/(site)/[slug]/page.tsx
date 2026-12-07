@@ -216,7 +216,7 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
                   { label: "Nhiên liệu", value: car.specs.fuel },
                 ].filter((spec) => spec.value?.trim()).map((spec) => (
                   <div key={spec.label} className="bg-gray-50 rounded-xl p-3">
-                    <p className="text-xs text-gray-400 mb-1">{spec.label}</p>
+                    <p className="text-xs text-gray-500 mb-1">{spec.label}</p>
                     <p className="font-bold text-sm text-[#05141F]">{spec.value}</p>
                   </div>
                 ))}
@@ -268,7 +268,7 @@ export default async function CarPage({ params }: { params: Promise<{ slug: stri
                   </tbody>
                 </table>
               </div>
-              <p className="text-xs text-gray-400 mt-3">
+              <p className="text-xs text-gray-500 mt-3">
                 * Lăn bánh tạm tính tại TP.HCM, theo giá niêm yết, <strong>chưa trừ khuyến mãi</strong>, chưa gồm bảo hiểm vật chất &amp; phụ kiện
                 (cập nhật {ROLLING_COST_UPDATED}). Liên hệ để nhận báo giá lăn bánh đã trừ ưu đãi tháng này.
               </p>

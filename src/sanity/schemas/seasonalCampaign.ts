@@ -23,7 +23,7 @@ export const seasonalCampaign = defineType({
           { title: "Giáng sinh / Noel (xanh thông – đỏ, tuyết rơi)", value: "noel" },
           { title: "Cuối năm (đỏ – vàng)", value: "cuoi-nam" },
           { title: "Đón Tết (đỏ – vàng, hoa mai)", value: "tet" },
-          { title: "Nghỉ Tết (chúc mừng năm mới)", value: "nghi-tet" },
+          { title: "Tết – chúc mừng năm mới / mở cửa xuyên Tết", value: "nghi-tet" },
           { title: "Khai xuân (vàng, hoa đào)", value: "khai-xuan" },
         ],
         layout: "radio",

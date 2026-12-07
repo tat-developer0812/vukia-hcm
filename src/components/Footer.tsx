@@ -77,7 +77,7 @@ export default async function Footer() {
                 <a
                   href={contact.mapUrl}
                   target="_blank" rel="noopener noreferrer"
-                  className="block text-xs text-[#BB162B] hover:underline mt-0.5"
+                  className="block text-xs text-[#ff7a8a] hover:underline mt-0.5"
                 >
                   Xem bản đồ →
                 </a>
@@ -121,7 +121,7 @@ export default async function Footer() {
       </div>
 
       <div className="border-t border-gray-700 py-4 px-4">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-gray-400">
           <p>© {new Date().getFullYear()} {contact.name}. All rights reserved.</p>
           <p>Tư vấn viên: {contact.consultant} – {contact.hotline}</p>
         </div>

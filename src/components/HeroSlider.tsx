@@ -129,16 +129,22 @@ export default function HeroSlider({ cars }: { cars: HeroCar[] }) {
         <ChevronRight size={18} />
       </button>
 
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex gap-1.5">
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 z-20 flex">
         {slides.map((_, i) => (
+          // Vùng bấm 24x24px (chuẩn cảm ứng), chấm hiển thị vẫn nhỏ như cũ
           <button
             key={i}
             onClick={() => setCurrent(i)}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              i === current ? "bg-[#BB162B] w-6" : "bg-white/40 w-2"
-            }`}
+            className="h-6 min-w-6 px-[3px] flex items-center justify-center"
             aria-label={`Slide ${i + 1}`}
-          />
+            aria-current={i === current}
+          >
+            <span
+              className={`block h-2 rounded-full transition-all duration-300 ${
+                i === current ? "bg-[#BB162B] w-6" : "bg-white/40 w-2"
+              }`}
+            />
+          </button>
         ))}
       </div>
     </section>

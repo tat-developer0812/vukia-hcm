@@ -15,7 +15,7 @@ import PageViewTracker from "@/components/PageViewTracker";
 export async function generateMetadata(): Promise<Metadata> {
   const [site, cars] = await Promise.all([getSite(), getCars()]);
   const siteTitle = `KIA Gò Vấp HCM – Đại Lý KIA Chính Hãng | ${site.hotline}`;
-  const siteDescription = `Đại lý KIA chính hãng Gò Vấp – KIA Seltos, Sonet, Carens, Sportage, Carnival, Sorento giá tốt, trả góp tới 80%, lái thử miễn phí. Hotline: ${site.hotline}`;
+  const siteDescription = `Showroom Kia TP.HCM (Sài Gòn) chính hãng tại Gò Vấp – bảng giá lăn bánh Seltos, Sonet, Carens, Sportage, Carnival, Sorento, trả góp tới 80%, lái thử miễn phí. Hotline: ${site.hotline}`;
   const ogImage = cars.find((c) => c.slug === "new-kia-seltos")?.heroImage ?? cars[0]?.heroImage;
   return {
   title: siteTitle,
