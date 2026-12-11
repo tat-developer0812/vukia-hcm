@@ -45,6 +45,7 @@ export default async function Footer() {
           <ul className="space-y-2">
             {[
               { href: "/khuyen-mai-xe-kia-go-vap", label: "Khuyến mãi xe Kia" },
+              { href: "/mua-xe-kia-tphcm", label: "Mua xe Kia TP.HCM" },
               { href: "/tin-tuc", label: "Tư vấn mua xe" },
               { href: "/dang-ky-lai-thu-xe-kia", label: "Đăng ký lái thử" },
               { href: "/bao-duong-xe-kia-go-vap", label: "Bảo dưỡng KIA Gò Vấp" },

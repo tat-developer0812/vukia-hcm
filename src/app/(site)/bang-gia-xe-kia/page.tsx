@@ -152,7 +152,9 @@ export default async function PriceListPage() {
                 , ưu đãi đang áp dụng tại{" "}
                 <Link href="/khuyen-mai-xe-kia-go-vap" className="text-[#BB162B] font-semibold underline">trang khuyến mãi</Link>
                 {" "}và thủ tục vay tại{" "}
-                <Link href="/thu-tuc-tra-gop-xe-kia" className="text-[#BB162B] font-semibold underline">trả góp xe Kia</Link>.
+                <Link href="/thu-tuc-tra-gop-xe-kia" className="text-[#BB162B] font-semibold underline">trả góp xe Kia</Link>
+                . Mua xe ở TP.HCM:{" "}
+                <Link href="/mua-xe-kia-tphcm" className="text-[#BB162B] font-semibold underline">mua xe Kia tại TP.HCM</Link>.
               </p>
             </section>
           </div>

@@ -6,7 +6,7 @@ import { getCars, toCarOptions } from "@/lib/data";
 export async function generateMetadata() {
   const site = await getSite();
   return {
-  title: `Liên hệ KIA Gò Vấp – Showroom 189 Nguyễn Oanh | ${site.hotline}`,
+  title: `Liên Hệ Showroom Kia TP.HCM (Hồ Chí Minh) – Kia Gò Vấp | ${site.hotline}`,
   description: `Liên hệ showroom KIA Gò Vấp tại 189 Nguyễn Oanh, Phường 10, Quận Gò Vấp, TP HCM. Tư vấn mua xe KIA, báo giá, đặt lịch lái thử. Hotline: ${site.hotline}`,
   alternates: { canonical: "https://www.kiagovaphcm.com/lien-he-kia-ho-chi-minh" },
   };
@@ -21,7 +21,7 @@ export default async function ContactPage() {
     <div className="min-h-screen bg-gray-50">
       {/* Banner */}
       <div className="bg-gradient-to-r from-[#05141F] to-[#0d2137] py-16 px-4 text-white text-center">
-        <h1 className="text-4xl font-black mb-2">Liên hệ Showroom KIA Gò Vấp</h1>
+        <h1 className="text-4xl font-black mb-2">Liên hệ Showroom Kia Gò Vấp – TP.HCM</h1>
         <div className="w-14 h-1 bg-[#BB162B] mx-auto mt-3 mb-4" />
         <p className="text-gray-300 text-sm">189 Nguyễn Oanh, Phường 10, Quận Gò Vấp, TP HCM · Tư vấn viên sẵn sàng hỗ trợ bạn mọi lúc</p>
       </div>

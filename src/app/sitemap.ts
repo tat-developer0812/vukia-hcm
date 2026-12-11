@@ -39,6 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/dang-ky-lai-thu-xe-kia`, lastModified: new Date(STATIC_LAST_MODIFIED.laithu), changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/thu-tuc-tra-gop-xe-kia`, lastModified: new Date(STATIC_LAST_MODIFIED.tragop), changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/kia-sportage-2026-lai-thu-go-vap`, lastModified: new Date(STATIC_LAST_MODIFIED.sportageArticle), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/mua-xe-kia-tphcm`, lastModified: new Date("2026-12-11"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/bang-gia-xe-kia`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/khuyen-mai-xe-kia-go-vap`, lastModified: new Date(STATIC_LAST_MODIFIED.khuyenmai), changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/kia-carens-gia-lan-banh-tra-gop-go-vap`, lastModified: new Date(STATIC_LAST_MODIFIED.carensArticle), changeFrequency: "monthly", priority: 0.9 },
