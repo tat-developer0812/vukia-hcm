@@ -83,7 +83,21 @@ export const post = defineType({
             ],
           },
         }),
-        defineArrayMember({ type: "image", options: { hotspot: true }, fields: [defineField({ name: "alt", type: "string", title: "Mô tả ảnh" })] }),
+        defineArrayMember({
+          type: "image",
+          options: { hotspot: true },
+          fields: [
+            defineField({ name: "alt", type: "string", title: "Mô tả ảnh" }),
+            defineField({ name: "credit", type: "string", title: "Nguồn ảnh (hiện dưới ảnh)", description: "VD: Kia Việt Nam, Ảnh: Kia Gò Vấp, Unsplash/Tên tác giả" }),
+            defineField({
+              name: "license",
+              type: "string",
+              title: "Giấy phép",
+              options: { list: ["kia-official", "own-photo", "unsplash", "pexels", "cc0", "cc-by", "cc-by-sa", "own-graphic", "sanity-existing"] },
+              description: "Không dùng ảnh từ báo/Facebook/Google Images",
+            }),
+          ],
+        }),
         defineArrayMember({
           name: "ctaBox",
           title: "Khối kêu gọi báo giá",

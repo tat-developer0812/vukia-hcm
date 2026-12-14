@@ -46,7 +46,12 @@ export default function PostBody({ value, carSlug }: { value: PortableTextBlock[
         value?.url ? (
           <figure className="my-6">
             <Image src={value.url} alt={value.alt ?? ""} width={value.w ?? 1200} height={value.h ?? 675} sizes="(min-width: 1024px) 760px, 100vw" className="rounded-2xl w-full h-auto" />
-            {value.alt && <figcaption className="text-xs text-gray-400 mt-2 text-center">{value.alt}</figcaption>}
+            {(value.alt || value.credit) && (
+              <figcaption className="text-xs text-gray-500 mt-2 text-center">
+                {value.alt}
+                {value.credit && <span className="block text-[11px] text-gray-500">Ảnh: {value.credit}</span>}
+              </figcaption>
+            )}
           </figure>
         ) : null,
       ctaBox: ({ value }) => (
